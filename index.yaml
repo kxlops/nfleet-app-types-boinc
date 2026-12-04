@@ -1,0 +1,10 @@
+# nfleet App Type catalog — install with `nfleet type register <name>[@version]`
+apiVersion: nfleet.catalog/v1
+types:
+    boinc:
+        description: 'BOINC volunteer scientific computing, CPU only: one project per app, with tasks running, completed and failed.'
+        versions:
+            - version: 0.1.8
+              url: https://kxlops.github.io/nfleet-app-types-boinc/boinc-0.1.8.tar.gz
+              sha256: 502f09d008c628c17c1c4eb687ea18dd1a18b409b5ed05fda2eb574acc905046
+              min_nfleet: 0.2.0
