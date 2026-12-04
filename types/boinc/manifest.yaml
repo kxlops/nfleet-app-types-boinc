@@ -1,0 +1,227 @@
+# BOINC volunteer computing client, CPU only. One app works for one BOINC project.
+schema_version: 1
+type_code: boinc
+version: "0.1.8"
+# The oldest nfleet that loads this type; the catalog lists it as min_nfleet, and an older nfleet
+# skips this version.
+requires_nfleet: "0.2.0"
+display_name: BOINC Client
+description: "BOINC volunteer scientific computing, CPU only: one project per app, with tasks running, completed and failed."
+platform: linux/amd64
+runtime_config_template: node.json.j2
+deployment:
+  runtime_files: [start.py, probe.py, boinccmd.py, limits.py, commands.py]
+  # start.py is the container's command: it runs once, when the container starts. probe.py,
+  # boinccmd.py, limits.py and commands.py are read anew by every run.
+  start_files: [start.py]
+  # nfleet-node runs this when the container has started and whenever its CPU or memory limit
+  # changes: it tells the running client the new number of CPUs and memory (see limits.py).
+  limits_cmd: [python3, /managed/limits.py]
+  data_directories: []
+  image:
+    mode: pull
+# What an operator can run in a running app: nfleet app command <app-id> <name> --execute.
+# Each acts on the project the client is attached to (see commands.py).
+operator_commands:
+  update-project:
+    description: Report finished tasks to the project and ask it for new work now.
+    cmd: [python3, /managed/commands.py, update-project]
+  no-new-tasks:
+    description: "Take no new tasks: finish and report the ones on the client, for example before a move or an archive."
+    cmd: [python3, /managed/commands.py, no-new-tasks]
+  allow-new-tasks:
+    description: Take new tasks from the project again.
+    cmd: [python3, /managed/commands.py, allow-new-tasks]
+  reattach-project:
+    description: "Detach the current project (dropping unfinished and unreported tasks) and re-attach using the app's configured project URL and account key."
+    cmd: [python3, /managed/commands.py, reattach-project]
+admission:
+  minimum_free_bytes: 11811160064  # 11 GiB: the 10 GiB BOINC may use by default, and the 1 GiB it leaves free.
+supported_overrides:
+  - application.project_url
+  - application.account_key
+  - application.disk_gib
+
+defaults:
+  resources:
+    cpus: 2
+    memory_bytes: 2147483648  # 2 GiB
+    cpuset: ''
+    gpu:
+      enabled: false
+      devices: []
+    ports: []
+  runtime:
+    # The official client image, boinc/client:base-ubuntu as published 2025-05-04:
+    # BOINC client 8.0.4 on Ubuntu 24.04, with Python 3.12.
+    image: boinc/client@sha256:a9629c767fcaab695401a2a4a6a34befe087f6cc59a41c51539531eff645e6e2
+    uid: 31416
+    gid: 31416
+    data_dir: null
+    pids: 512
+  application:
+    project_url: ''
+    account_key: ''
+    disk_gib: 10
+
+schedule:
+  in_use_profile:
+    mode: throttle
+    cpu_scale: 0.5
+    memory_scale: 1.0
+
+# The client's whole data folder: its identity at the project (client_state.xml), the account
+# file, the tasks in progress and the project's downloaded programs. The container is stopped
+# for the copy so that the files of running tasks are consistent; BOINC resumes them from
+# their checkpoints.
+backup:
+  schema_version: 1
+  stop_container: true
+  auto_backup_on_deploy: false
+  include_paths: [data]
+  required_files: []
+  key_checks: []
+
+telemetry:
+  probe_cmd: [python3, /managed/probe.py]
+  readiness:
+    startup_grace_seconds: 120
+    starting_checks: [client_rpc]
+    connecting_checks: [project_attached, project_account]
+    degraded_when:
+      needs_attention: {equals: "true"}
+  view:
+    schema: nfleet.view/v1
+    icon: "⚛"
+    noun: {one: client, many: clients}
+    panels:
+      - {panel: stats, scope: [fleet], items: [tasks_running, {metric: tasks_completed_total, window: 24h, label: "Tasks (24h)"}, credit_average]}
+      - {panel: stats, items: [tasks_running, tasks_queued, {metric: tasks_completed_total, window: 24h, label: "Tasks (24h)"}, credit_average]}
+      - {panel: table, title: Clients, columns: [project, tasks_running, tasks_queued, tasks_to_report, {metric: tasks_completed_total, window: 24h, label: "Tasks (24h)"}, credit_total, credit_average], sort: tasks_running}
+      - {panel: metrics}
+  metrics:
+    - name: tasks_running
+      label: Tasks running
+      description: Tasks the client is executing now
+      group: workload
+      unit: tasks
+      kind: number
+      format: integer
+      aggregate: sum
+      snapshot: true
+      standard: work.active
+    - name: tasks_queued
+      label: Tasks waiting
+      description: Tasks on the client that are not finished and not running (downloading, waiting for a CPU, or suspended)
+      group: workload
+      unit: tasks
+      kind: number
+      format: integer
+      aggregate: sum
+      snapshot: true
+    - name: tasks_to_report
+      label: Tasks to report
+      description: Finished tasks on the client that the project has not taken yet (the client reports them on its next request)
+      group: workload
+      unit: tasks
+      kind: number
+      format: integer
+      aggregate: sum
+      snapshot: true
+    - name: tasks_report_overdue
+      label: Reports overdue
+      description: Finished tasks still on the client after their report deadline; more than 0 means the project does not take the client's reports, and the app is degraded
+      group: diagnostics
+      unit: tasks
+      kind: number
+      format: integer
+      aggregate: sum
+      snapshot: true
+    - name: tasks_completed_total
+      label: Tasks completed
+      description: Tasks finished successfully since the project was attached (the client's own counter, "jobs succeeded")
+      group: workload
+      unit: tasks
+      kind: number
+      format: integer
+      aggregate: sum
+      snapshot: false
+      standard: work.completed_total
+    - name: tasks_failed_total
+      label: Tasks failed
+      description: Tasks that ended in an error since the project was attached (the client's own counter, "jobs failed")
+      group: workload
+      unit: tasks
+      kind: number
+      format: integer
+      aggregate: sum
+      snapshot: false
+      standard: work.failed_total
+    - name: credit_total
+      label: Credit
+      description: BOINC credit the project has granted this computer in total (host_total_credit)
+      group: workload
+      unit: credits
+      kind: number
+      format: decimal_2
+      aggregate: sum
+      snapshot: false
+      standard: value.earned_total
+    - name: credit_average
+      label: Recent average credit
+      description: BOINC's recent average credit per day for this computer (host_expavg_credit)
+      group: workload
+      unit: credits/day
+      kind: number
+      format: decimal_2
+      aggregate: sum
+      snapshot: true
+    - name: project
+      label: Project
+      description: The BOINC project the client is attached to
+      group: identity
+      kind: label
+      format: text
+      aggregate: none
+    - name: usable_cpus
+      label: CPUs in use
+      description: The number of CPUs the client works with, one task per CPU; nfleet-node sets it to the app's CPU limit, and halves it while the computer is in use
+      group: workload
+      unit: CPUs
+      kind: number
+      format: integer
+      aggregate: sum
+      snapshot: true
+    - name: suspend_reason
+      label: Computing suspended
+      description: Why the client is not computing, in BOINC's words; empty while it computes
+      group: diagnostics
+      kind: text
+      format: text
+      aggregate: none
+      default_visible: false
+    - name: scheduler_rpc_failures
+      label: Failed requests
+      description: Requests to the project's server that failed in a row (BOINC's nrpc_failures); a reply resets it to 0
+      group: diagnostics
+      unit: requests
+      kind: number
+      format: integer
+      aggregate: sum
+      snapshot: true
+      default_visible: false
+    - name: server_message
+      label: Server message
+      description: What the project's server told the user in its latest reply, in its own words; empty when it said nothing
+      group: diagnostics
+      kind: text
+      format: text
+      aggregate: none
+    - name: needs_attention
+      label: Needs attention
+      description: True while the client is in a state someone has to act on; the warning says which
+      group: diagnostics
+      kind: boolean
+      format: boolean
+      aggregate: none
+      default_visible: false

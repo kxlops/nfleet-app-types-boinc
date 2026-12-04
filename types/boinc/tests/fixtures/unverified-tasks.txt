@@ -1,0 +1,74 @@
+
+======== Tasks ========
+1) -----------
+   name: example_wu_0001_0
+   WU name: example_wu_0001
+   project URL: https://boinc.example.org/example/
+   received: Thu Nov 12 03:10:00 2026
+   report deadline: Thu Nov 19 03:10:00 2026
+   ready to report: no
+   state: downloaded
+   scheduler state: scheduled
+   active_task_state: EXECUTING
+   app version num: 420
+   resources: 1 CPU
+   estimated CPU time remaining: 5400.000000
+   elapsed task time: 1800.000000
+   slot: 0
+   PID: 123
+   CPU time at last checkpoint: 1700.000000
+   current CPU time: 1790.000000
+   fraction done: 0.250000
+   swap size: 512 MB
+   working set size: 256 MB
+2) -----------
+   name: example_wu_0002_1
+   WU name: example_wu_0002
+   project URL: https://boinc.example.org/example/
+   received: Thu Nov 12 03:10:00 2026
+   report deadline: Thu Nov 19 03:10:00 2026
+   ready to report: no
+   state: downloaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 420
+   resources: 1 CPU
+   estimated CPU time remaining: 7200.000000
+   elapsed task time: 0.000000
+3) -----------
+   name: example_wu_0003_0
+   WU name: example_wu_0003
+   project URL: https://boinc.example.org/example/
+   received: Thu Nov 12 01:00:00 2026
+   report deadline: Thu Nov 19 01:00:00 2026
+   ready to report: no
+   state: downloading
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 420
+   resources: 1 CPU
+   estimated CPU time remaining: 7200.000000
+   elapsed task time: 0.000000
+4) -----------
+   name: example_wu_0000_0
+   WU name: example_wu_0000
+   project URL: https://boinc.example.org/example/
+   received: Wed Nov 11 20:00:00 2026
+   report deadline: Wed Nov 18 20:00:00 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: preempted
+   active_task_state: UNINITIALIZED
+   app version num: 420
+   resources: 1 CPU
+   slot: 1
+   PID: 0
+   CPU time at last checkpoint: 0.000000
+   current CPU time: 0.000000
+   fraction done: 0.000000
+   swap size: 0 MB
+   working set size: 0 MB
+   final CPU time: 7100.000000
+   final elapsed time: 7150.000000
+   exit_status: 0
+   signal: 0

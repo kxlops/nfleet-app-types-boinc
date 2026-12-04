@@ -1,0 +1,62 @@
+151: 03-Dec-2026 14:00:06 (low) [] -  When computer is in use
+152: 03-Dec-2026 14:00:06 (low) [] -     'In use' means mouse/keyboard input in last 3.00 minutes
+153: 03-Dec-2026 14:00:06 (low) [] -     don't use GPU
+154: 03-Dec-2026 14:00:06 (low) [] -     max CPUs used: 2
+155: 03-Dec-2026 14:00:06 (low) [] -     Use at most 100% of the CPU time
+156: 03-Dec-2026 14:00:06 (low) [] -     max memory usage: 3.60 GB
+157: 03-Dec-2026 14:00:06 (low) [] -  When computer is not in use
+158: 03-Dec-2026 14:00:06 (low) [] -     max CPUs used: 2
+159: 03-Dec-2026 14:00:06 (low) [] -     Use at most 100% of the CPU time
+160: 03-Dec-2026 14:00:06 (low) [] -     max memory usage: 3.60 GB
+161: 03-Dec-2026 14:00:06 (low) [] -  Store at least 0.10 days of work
+162: 03-Dec-2026 14:00:06 (low) [] -  Store up to an additional 0.50 days of work
+163: 03-Dec-2026 14:00:06 (low) [] -  max disk usage: 10.00 GB
+164: 03-Dec-2026 14:00:06 (low) [] -  (to change preferences, visit a project web site or select 'Options / Computing preferences...' in the Manager)
+165: 03-Dec-2026 14:11:51 (low) [NumberFields@home] Sending scheduler request: To report completed tasks.
+166: 03-Dec-2026 14:11:51 (low) [NumberFields@home] Reporting 85 completed tasks
+167: 03-Dec-2026 14:11:51 (low) [NumberFields@home] Requesting new tasks for CPU
+168: 03-Dec-2026 14:11:53 (low) [NumberFields@home] Scheduler request completed: got 0 new tasks
+169: 03-Dec-2026 14:11:53 (low) [NumberFields@home] Project is temporarily shut down for maintenance
+170: 03-Dec-2026 14:11:53 (low) [NumberFields@home] Project requested delay of 3600 seconds
+171: 03-Dec-2026 15:11:53 (low) [NumberFields@home] Sending scheduler request: To report completed tasks.
+172: 03-Dec-2026 15:11:53 (low) [NumberFields@home] Reporting 85 completed tasks
+173: 03-Dec-2026 15:11:53 (low) [NumberFields@home] Requesting new tasks for CPU
+174: 03-Dec-2026 15:11:55 (low) [NumberFields@home] Scheduler request completed: got 0 new tasks
+175: 03-Dec-2026 15:11:55 (user notification) [NumberFields@home] Message from server: Invalid or missing account key.  To fix, remove and add this project.
+176: 03-Dec-2026 15:11:55 (low) [NumberFields@home] Project requested delay of 3600 seconds
+177: 03-Dec-2026 16:11:56 (low) [NumberFields@home] Sending scheduler request: To report completed tasks.
+178: 03-Dec-2026 16:11:56 (low) [NumberFields@home] Reporting 85 completed tasks
+179: 03-Dec-2026 16:11:56 (low) [NumberFields@home] Requesting new tasks for CPU
+180: 03-Dec-2026 16:11:58 (low) [NumberFields@home] Scheduler request completed: got 0 new tasks
+181: 03-Dec-2026 16:11:58 (user notification) [NumberFields@home] Message from server: Invalid or missing account key.  To fix, remove and add this project.
+182: 03-Dec-2026 16:11:58 (low) [NumberFields@home] Project requested delay of 3600 seconds
+183: 03-Dec-2026 17:12:03 (low) [NumberFields@home] Sending scheduler request: To report completed tasks.
+184: 03-Dec-2026 17:12:03 (low) [NumberFields@home] Reporting 85 completed tasks
+185: 03-Dec-2026 17:12:03 (low) [NumberFields@home] Requesting new tasks for CPU
+186: 03-Dec-2026 17:12:05 (low) [NumberFields@home] Scheduler request completed: got 0 new tasks
+187: 03-Dec-2026 17:12:05 (user notification) [NumberFields@home] Message from server: Invalid or missing account key.  To fix, remove and add this project.
+188: 03-Dec-2026 17:12:05 (low) [NumberFields@home] Project requested delay of 3600 seconds
+189: 03-Dec-2026 18:12:05 (low) [NumberFields@home] Sending scheduler request: To report completed tasks.
+190: 03-Dec-2026 18:12:05 (low) [NumberFields@home] Reporting 85 completed tasks
+191: 03-Dec-2026 18:12:05 (low) [NumberFields@home] Requesting new tasks for CPU
+192: 03-Dec-2026 18:12:07 (low) [NumberFields@home] Scheduler request completed: got 0 new tasks
+193: 03-Dec-2026 18:12:07 (user notification) [NumberFields@home] Message from server: Invalid or missing account key.  To fix, remove and add this project.
+194: 03-Dec-2026 18:12:07 (low) [NumberFields@home] Project requested delay of 3600 seconds
+195: 03-Dec-2026 19:12:11 (low) [NumberFields@home] Sending scheduler request: To report completed tasks.
+196: 03-Dec-2026 19:12:11 (low) [NumberFields@home] Reporting 85 completed tasks
+197: 03-Dec-2026 19:12:11 (low) [NumberFields@home] Requesting new tasks for CPU
+198: 03-Dec-2026 19:12:13 (low) [NumberFields@home] Scheduler request completed: got 0 new tasks
+199: 03-Dec-2026 19:12:13 (user notification) [NumberFields@home] Message from server: Invalid or missing account key.  To fix, remove and add this project.
+200: 03-Dec-2026 19:12:13 (low) [NumberFields@home] Project requested delay of 3600 seconds
+201: 03-Dec-2026 20:12:14 (low) [NumberFields@home] Sending scheduler request: To report completed tasks.
+202: 03-Dec-2026 20:12:14 (low) [NumberFields@home] Reporting 85 completed tasks
+203: 03-Dec-2026 20:12:14 (low) [NumberFields@home] Requesting new tasks for CPU
+204: 03-Dec-2026 20:12:16 (low) [NumberFields@home] Scheduler request completed: got 0 new tasks
+205: 03-Dec-2026 20:12:16 (user notification) [NumberFields@home] Message from server: Invalid or missing account key.  To fix, remove and add this project.
+206: 03-Dec-2026 20:12:16 (low) [NumberFields@home] Project requested delay of 3600 seconds
+207: 03-Dec-2026 21:12:17 (low) [NumberFields@home] Sending scheduler request: To report completed tasks.
+208: 03-Dec-2026 21:12:17 (low) [NumberFields@home] Reporting 85 completed tasks
+209: 03-Dec-2026 21:12:17 (low) [NumberFields@home] Requesting new tasks for CPU
+210: 03-Dec-2026 21:12:19 (low) [NumberFields@home] Scheduler request completed: got 0 new tasks
+211: 03-Dec-2026 21:12:19 (user notification) [NumberFields@home] Message from server: Invalid or missing account key.  To fix, remove and add this project.
+212: 03-Dec-2026 21:12:19 (low) [NumberFields@home] Project requested delay of 3600 seconds

@@ -1,0 +1,3 @@
+# Values of a private shape that are public by nature, one per line:
+# <path glob><TAB><exact text><TAB># the reason
+# tools/public_check.py reads this list. Nothing is listed yet.

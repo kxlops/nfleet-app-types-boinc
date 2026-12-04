@@ -1,0 +1,50 @@
+name: {{ settings.runtime.name | quoted }}
+services:
+  boinc:
+    image: {{ settings.runtime.image | quoted }}
+    pull_policy: missing
+    container_name: {{ settings.runtime.name | quoted }}
+    init: true
+    command: [python3, /managed/start.py]
+    working_dir: /var/lib/boinc
+    user: {{ (settings.runtime.uid|string ~ ':' ~ settings.runtime.gid|string) | quoted }}
+    restart: unless-stopped
+    read_only: true
+    cpus: {{ settings.resources.cpus }}
+    cpuset: {{ settings.resources.cpuset | quoted }}
+    mem_limit: {{ settings.resources.memory_bytes }}
+    memswap_limit: {{ settings.resources.memory_bytes }}
+    pids_limit: {{ settings.runtime.pids }}
+    stop_grace_period: 60s
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      HOME: /tmp
+      BOINC_DATA_DIR: /var/lib/boinc
+    volumes:
+      - type: bind
+        source: {{ settings.runtime.data_dir | quoted }}
+        target: /var/lib/boinc
+        bind: {create_host_path: false}
+      - type: bind
+        source: {{ (settings.runtime.directory ~ '/runtime') | quoted }}
+        target: /managed
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: {{ (settings.runtime.directory ~ '/node.json') | quoted }}
+        target: /nfleet-node.json
+        read_only: true
+        bind: {create_host_path: false}
+    tmpfs: ['/tmp:size=64m,mode=1777']
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: '2'
+    healthcheck:
+      test: [CMD, python3, /managed/probe.py, --health]
+      interval: 60s
+      timeout: 10s
+      start_period: 60s
+      retries: 3

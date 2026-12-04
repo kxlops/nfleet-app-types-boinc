@@ -1,0 +1,35 @@
+{
+  "_note": "NOT captured: what runtime/probe.py makes of unverified-project_status-attached.txt and unverified-tasks.txt, which are written from BOINC's print functions, with captured-host_info.txt; see README.md in this folder",
+  "checks": {
+    "client_rpc": true,
+    "configuration": true,
+    "project_account": true,
+    "project_attached": true
+  },
+  "components": [
+    {
+      "label": "BOINC client",
+      "name": "boinc_client",
+      "version": "8.0.4"
+    }
+  ],
+  "events": [],
+  "metrics": {
+    "credit_average": 78.9,
+    "credit_total": 1234.56,
+    "needs_attention": false,
+    "project": "Example@Home",
+    "scheduler_rpc_failures": 0,
+    "server_message": "",
+    "suspend_reason": "",
+    "tasks_completed_total": 42,
+    "tasks_failed_total": 3,
+    "tasks_queued": 2,
+    "tasks_report_overdue": 0,
+    "tasks_running": 1,
+    "tasks_to_report": 1,
+    "usable_cpus": 1
+  },
+  "ready": true,
+  "status": "ok"
+}

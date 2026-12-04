@@ -1,0 +1,16 @@
+network connection status: don't need connection
+CPU status
+    not suspended
+    current mode: never
+    perm mode: never
+    perm becomes current in 0 sec
+GPU status
+    not suspended
+    current mode: according to prefs
+    perm mode: according to prefs
+    perm becomes current in 0 sec
+Network status
+    not suspended
+    current mode: according to prefs
+    perm mode: according to prefs
+    perm becomes current in 0 sec

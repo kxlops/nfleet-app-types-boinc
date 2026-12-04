@@ -1,0 +1,1362 @@
+
+======== Tasks ========
+1) -----------
+   name: wu_sf6_DS-13x12-6_Grp214355of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp214355of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 12:47:56 2026
+   report deadline: Fri Nov 20 12:47:56 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2883.271000
+   final elapsed time: 2911.317854
+   exit_status: 0
+   signal: 0
+2) -----------
+   name: wu_sf6_DS-13x12-6_Grp54540of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp54540of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 12:47:56 2026
+   report deadline: Fri Nov 20 12:47:56 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2013.685000
+   final elapsed time: 2040.328383
+   exit_status: 0
+   signal: 0
+3) -----------
+   name: wu_sf6_DS-13x12-6_Grp95767of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp95767of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 12:47:56 2026
+   report deadline: Fri Nov 20 12:47:55 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2638.777000
+   final elapsed time: 2657.050426
+   exit_status: 0
+   signal: 0
+4) -----------
+   name: wu_sf6_DS-13x12-6_Grp50026of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp50026of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 12:47:56 2026
+   report deadline: Fri Nov 20 12:47:56 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2298.849000
+   final elapsed time: 2316.646729
+   exit_status: 0
+   signal: 0
+5) -----------
+   name: wu_sf6_DS-13x12-6_Grp182310of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp182310of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 12:47:56 2026
+   report deadline: Fri Nov 20 12:47:56 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 3286.997000
+   final elapsed time: 3306.719914
+   exit_status: 0
+   signal: 0
+6) -----------
+   name: wu_sf6_DS-13x12-6_Grp68600of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp68600of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 12:47:56 2026
+   report deadline: Fri Nov 20 12:47:55 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2308.186000
+   final elapsed time: 2321.609523
+   exit_status: 0
+   signal: 0
+7) -----------
+   name: wu_sf6_DS-13x12-6_Grp91616of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp91616of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 12:47:56 2026
+   report deadline: Fri Nov 20 12:47:56 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2595.224000
+   final elapsed time: 2612.953372
+   exit_status: 0
+   signal: 0
+8) -----------
+   name: wu_sf6_DS-13x12-6_Grp127921of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp127921of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 12:47:56 2026
+   report deadline: Fri Nov 20 12:47:56 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2025.526000
+   final elapsed time: 2042.285870
+   exit_status: 0
+   signal: 0
+9) -----------
+   name: wu_sf6_DS-13x12-6_Grp255971of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp255971of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 12:47:56 2026
+   report deadline: Fri Nov 20 12:47:55 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 3489.811000
+   final elapsed time: 3508.969101
+   exit_status: 0
+   signal: 0
+10) -----------
+   name: wu_sf6_DS-13x12-6_Grp201417of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp201417of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 12:47:56 2026
+   report deadline: Fri Nov 20 12:47:56 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2763.146000
+   final elapsed time: 2777.173475
+   exit_status: 0
+   signal: 0
+11) -----------
+   name: wu_sf6_DS-13x12-6_Grp147882of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp147882of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 12:47:56 2026
+   report deadline: Fri Nov 20 12:47:56 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2441.669000
+   final elapsed time: 2452.772939
+   exit_status: 0
+   signal: 0
+12) -----------
+   name: wu_sf6_DS-13x12-6_Grp188214of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp188214of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 12:47:56 2026
+   report deadline: Fri Nov 20 12:47:55 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 1857.127000
+   final elapsed time: 1868.090948
+   exit_status: 0
+   signal: 0
+13) -----------
+   name: wu_sf6_DS-13x12-6_Grp110501of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp110501of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 12:47:56 2026
+   report deadline: Fri Nov 20 12:47:56 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2364.948000
+   final elapsed time: 2375.680994
+   exit_status: 0
+   signal: 0
+14) -----------
+   name: wu_sf6_DS-13x12-6_Grp152541of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp152541of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 13:56:33 2026
+   report deadline: Fri Nov 20 13:56:32 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2542.288000
+   final elapsed time: 2553.874989
+   exit_status: 0
+   signal: 0
+15) -----------
+   name: wu_sf6_DS-13x12-6_Grp165155of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp165155of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 13:56:33 2026
+   report deadline: Fri Nov 20 13:56:32 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 3175.194000
+   final elapsed time: 3188.590167
+   exit_status: 0
+   signal: 0
+16) -----------
+   name: wu_sf6_DS-13x12-6_Grp81405of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp81405of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 13:56:33 2026
+   report deadline: Fri Nov 20 13:56:32 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 3031.132000
+   final elapsed time: 3043.398450
+   exit_status: 0
+   signal: 0
+17) -----------
+   name: wu_sf6_DS-13x12-6_Grp54753of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp54753of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 13:56:33 2026
+   report deadline: Fri Nov 20 13:56:32 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 3063.822000
+   final elapsed time: 3081.462157
+   exit_status: 0
+   signal: 0
+18) -----------
+   name: wu_sf6_DS-13x12-6_Grp131156of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp131156of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 13:56:33 2026
+   report deadline: Fri Nov 20 13:56:32 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2358.888000
+   final elapsed time: 2371.653006
+   exit_status: 0
+   signal: 0
+19) -----------
+   name: wu_sf6_DS-13x12-6_Grp146207of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp146207of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 13:56:33 2026
+   report deadline: Fri Nov 20 13:56:32 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2126.373000
+   final elapsed time: 2143.412992
+   exit_status: 0
+   signal: 0
+20) -----------
+   name: wu_sf6_DS-13x12-6_Grp71912of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp71912of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 13:56:33 2026
+   report deadline: Fri Nov 20 13:56:32 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2206.596000
+   final elapsed time: 2224.495242
+   exit_status: 0
+   signal: 0
+21) -----------
+   name: wu_sf6_DS-13x12-6_Grp36211of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp36211of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 14:57:39 2026
+   report deadline: Fri Nov 20 14:57:38 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 1727.843000
+   final elapsed time: 1748.956249
+   exit_status: 0
+   signal: 0
+22) -----------
+   name: wu_sf6_DS-13x12-6_Grp146296of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp146296of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 14:57:39 2026
+   report deadline: Fri Nov 20 14:57:38 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2963.489000
+   final elapsed time: 2987.357689
+   exit_status: 0
+   signal: 0
+23) -----------
+   name: wu_sf6_DS-13x12-6_Grp58342of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp58342of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 14:57:39 2026
+   report deadline: Fri Nov 20 14:57:38 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 1825.591000
+   final elapsed time: 1846.049004
+   exit_status: 0
+   signal: 0
+24) -----------
+   name: wu_sf6_DS-13x12-6_Grp106012of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp106012of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 14:57:39 2026
+   report deadline: Fri Nov 20 14:57:38 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2675.028000
+   final elapsed time: 2696.003590
+   exit_status: 0
+   signal: 0
+25) -----------
+   name: wu_sf6_DS-13x12-6_Grp206087of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp206087of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 14:57:39 2026
+   report deadline: Fri Nov 20 14:57:38 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2447.403000
+   final elapsed time: 2458.810194
+   exit_status: 0
+   signal: 0
+26) -----------
+   name: wu_sf6_DS-13x12-6_Grp243719of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp243719of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 14:57:39 2026
+   report deadline: Fri Nov 20 14:57:38 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2392.522000
+   final elapsed time: 2398.751699
+   exit_status: 0
+   signal: 0
+27) -----------
+   name: wu_sf6_DS-13x12-6_Grp60330of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp60330of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 14:57:39 2026
+   report deadline: Fri Nov 20 14:57:38 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2510.669000
+   final elapsed time: 2516.866206
+   exit_status: 0
+   signal: 0
+28) -----------
+   name: wu_sf6_DS-13x12-6_Grp126102of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp126102of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 16:01:05 2026
+   report deadline: Fri Nov 20 16:01:05 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 3546.026000
+   final elapsed time: 3560.036781
+   exit_status: 0
+   signal: 0
+29) -----------
+   name: wu_sf6_DS-13x12-6_Grp51252of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp51252of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 16:01:05 2026
+   report deadline: Fri Nov 20 16:01:05 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 3216.164000
+   final elapsed time: 3228.677179
+   exit_status: 0
+   signal: 0
+30) -----------
+   name: wu_sf6_DS-13x12-6_Grp134938of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp134938of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 16:01:05 2026
+   report deadline: Fri Nov 20 16:01:05 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2524.694000
+   final elapsed time: 2536.877757
+   exit_status: 0
+   signal: 0
+31) -----------
+   name: wu_sf6_DS-13x12-6_Grp236528of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp236528of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 16:01:05 2026
+   report deadline: Fri Nov 20 16:01:05 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 1955.363000
+   final elapsed time: 1965.265934
+   exit_status: 0
+   signal: 0
+32) -----------
+   name: wu_sf6_DS-13x12-6_Grp242790of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp242790of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 16:01:05 2026
+   report deadline: Fri Nov 20 16:01:05 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2413.701000
+   final elapsed time: 2424.749698
+   exit_status: 0
+   signal: 0
+33) -----------
+   name: wu_sf6_DS-13x12-6_Grp191576of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp191576of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 16:01:05 2026
+   report deadline: Fri Nov 20 16:01:05 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2060.073000
+   final elapsed time: 2070.338154
+   exit_status: 0
+   signal: 0
+34) -----------
+   name: wu_sf6_DS-13x12-6_Grp48587of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp48587of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 17:14:32 2026
+   report deadline: Fri Nov 20 17:14:32 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2710.525000
+   final elapsed time: 2722.071284
+   exit_status: 0
+   signal: 0
+35) -----------
+   name: wu_sf6_DS-13x12-6_Grp235776of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp235776of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 17:14:32 2026
+   report deadline: Fri Nov 20 17:14:32 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2292.241000
+   final elapsed time: 2303.585680
+   exit_status: 0
+   signal: 0
+36) -----------
+   name: wu_sf6_DS-13x12-6_Grp32221of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp32221of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 17:14:32 2026
+   report deadline: Fri Nov 20 17:14:32 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2824.496000
+   final elapsed time: 2836.224951
+   exit_status: 0
+   signal: 0
+37) -----------
+   name: wu_sf6_DS-13x12-6_Grp194331of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp194331of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 17:14:32 2026
+   report deadline: Fri Nov 20 17:14:32 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2057.281000
+   final elapsed time: 2067.347285
+   exit_status: 0
+   signal: 0
+38) -----------
+   name: wu_sf6_DS-13x12-6_Grp185914of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp185914of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 17:14:32 2026
+   report deadline: Fri Nov 20 17:14:32 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2493.293000
+   final elapsed time: 2507.842274
+   exit_status: 0
+   signal: 0
+39) -----------
+   name: wu_sf6_DS-13x12-6_Grp72909of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp72909of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 17:14:32 2026
+   report deadline: Fri Nov 20 17:14:32 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2096.770000
+   final elapsed time: 2107.383108
+   exit_status: 0
+   signal: 0
+40) -----------
+   name: wu_sf6_DS-13x12-6_Grp63444of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp63444of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 17:14:32 2026
+   report deadline: Fri Nov 20 17:14:32 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2224.889000
+   final elapsed time: 2235.513445
+   exit_status: 0
+   signal: 0
+41) -----------
+   name: wu_sf6_DS-13x12-6_Grp127278of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp127278of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 18:22:49 2026
+   report deadline: Fri Nov 20 18:22:49 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2468.382000
+   final elapsed time: 2483.789744
+   exit_status: 0
+   signal: 0
+42) -----------
+   name: wu_sf6_DS-13x12-6_Grp7838of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp7838of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 18:22:49 2026
+   report deadline: Fri Nov 20 18:22:49 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2310.920000
+   final elapsed time: 2327.617844
+   exit_status: 0
+   signal: 0
+43) -----------
+   name: wu_sf6_DS-13x12-6_Grp57493of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp57493of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 18:22:49 2026
+   report deadline: Fri Nov 20 18:22:49 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2154.317000
+   final elapsed time: 2166.458118
+   exit_status: 0
+   signal: 0
+44) -----------
+   name: wu_sf6_DS-13x12-6_Grp154483of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp154483of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 18:22:49 2026
+   report deadline: Fri Nov 20 18:22:49 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 3796.732000
+   final elapsed time: 3816.299376
+   exit_status: 0
+   signal: 0
+45) -----------
+   name: wu_sf6_DS-13x12-6_Grp89421of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp89421of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 18:22:49 2026
+   report deadline: Fri Nov 20 18:22:49 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 1646.071000
+   final elapsed time: 1656.860395
+   exit_status: 0
+   signal: 0
+46) -----------
+   name: wu_sf6_DS-13x12-6_Grp227932of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp227932of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 18:22:49 2026
+   report deadline: Fri Nov 20 18:22:49 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2561.146000
+   final elapsed time: 2571.870909
+   exit_status: 0
+   signal: 0
+47) -----------
+   name: wu_sf6_DS-13x12-6_Grp224722of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp224722of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 18:22:49 2026
+   report deadline: Fri Nov 20 18:22:49 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 3090.110000
+   final elapsed time: 3108.481988
+   exit_status: 0
+   signal: 0
+48) -----------
+   name: wu_sf6_DS-13x12-6_Grp97031of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp97031of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 19:36:36 2026
+   report deadline: Fri Nov 20 19:36:35 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2753.849000
+   final elapsed time: 2778.127047
+   exit_status: 0
+   signal: 0
+49) -----------
+   name: wu_sf6_DS-13x12-6_Grp153363of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp153363of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 19:36:36 2026
+   report deadline: Fri Nov 20 19:36:36 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 3115.029000
+   final elapsed time: 3150.494433
+   exit_status: 0
+   signal: 0
+50) -----------
+   name: wu_sf6_DS-13x12-6_Grp133986of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp133986of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 19:36:36 2026
+   report deadline: Fri Nov 20 19:36:35 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 3016.779000
+   final elapsed time: 3053.385639
+   exit_status: 0
+   signal: 0
+51) -----------
+   name: wu_sf6_DS-13x12-6_Grp207939of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp207939of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 19:36:36 2026
+   report deadline: Fri Nov 20 19:36:35 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 3019.373000
+   final elapsed time: 3050.384793
+   exit_status: 0
+   signal: 0
+52) -----------
+   name: wu_sf6_DS-13x12-6_Grp92021of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp92021of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 19:36:36 2026
+   report deadline: Fri Nov 20 19:36:36 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2915.760000
+   final elapsed time: 2933.283625
+   exit_status: 0
+   signal: 0
+53) -----------
+   name: wu_sf6_DS-13x12-6_Grp94167of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp94167of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 19:36:36 2026
+   report deadline: Fri Nov 20 19:36:36 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2448.434000
+   final elapsed time: 2454.816242
+   exit_status: 0
+   signal: 0
+54) -----------
+   name: wu_sf6_DS-13x12-6_Grp129854of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp129854of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 19:36:36 2026
+   report deadline: Fri Nov 20 19:36:36 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2126.309000
+   final elapsed time: 2132.422351
+   exit_status: 0
+   signal: 0
+55) -----------
+   name: wu_sf6_DS-13x12-6_Grp215675of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp215675of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 20:43:28 2026
+   report deadline: Fri Nov 20 20:43:27 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2576.721000
+   final elapsed time: 2582.953462
+   exit_status: 0
+   signal: 0
+56) -----------
+   name: wu_sf6_DS-13x12-6_Grp230141of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp230141of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 20:43:28 2026
+   report deadline: Fri Nov 20 20:43:27 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2543.888000
+   final elapsed time: 2549.898455
+   exit_status: 0
+   signal: 0
+57) -----------
+   name: wu_sf6_DS-13x12-6_Grp113903of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp113903of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 20:43:28 2026
+   report deadline: Fri Nov 20 20:43:27 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2645.138000
+   final elapsed time: 2651.037583
+   exit_status: 0
+   signal: 0
+58) -----------
+   name: wu_sf6_DS-13x12-6_Grp77616of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp77616of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 20:43:28 2026
+   report deadline: Fri Nov 20 20:43:27 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2250.698000
+   final elapsed time: 2256.561901
+   exit_status: 0
+   signal: 0
+59) -----------
+   name: wu_sf6_DS-13x12-6_Grp77298of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp77298of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 20:43:28 2026
+   report deadline: Fri Nov 20 20:43:27 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2880.971000
+   final elapsed time: 2892.262906
+   exit_status: 0
+   signal: 0
+60) -----------
+   name: wu_sf6_DS-13x12-6_Grp98530of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp98530of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 20:43:28 2026
+   report deadline: Fri Nov 20 20:43:27 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2177.096000
+   final elapsed time: 2188.478460
+   exit_status: 0
+   signal: 0
+61) -----------
+   name: wu_sf6_DS-13x12-6_Grp185446of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp185446of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 20:43:28 2026
+   report deadline: Fri Nov 20 20:43:27 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2872.001000
+   final elapsed time: 2890.227445
+   exit_status: 0
+   signal: 0
+62) -----------
+   name: wu_sf6_DS-13x12-6_Grp197011of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp197011of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 20:43:28 2026
+   report deadline: Fri Nov 20 20:43:27 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 3370.893000
+   final elapsed time: 3389.795685
+   exit_status: 0
+   signal: 0
+63) -----------
+   name: wu_sf6_DS-13x12-6_Grp40062of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp40062of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 20:43:28 2026
+   report deadline: Fri Nov 20 20:43:27 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2260.416000
+   final elapsed time: 2271.544076
+   exit_status: 0
+   signal: 0
+64) -----------
+   name: wu_sf6_DS-13x12-6_Grp94276of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp94276of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 21:48:24 2026
+   report deadline: Fri Nov 20 21:48:24 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2172.916000
+   final elapsed time: 2184.484559
+   exit_status: 0
+   signal: 0
+65) -----------
+   name: wu_sf6_DS-13x12-6_Grp242449of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp242449of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 21:48:24 2026
+   report deadline: Fri Nov 20 21:48:24 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 3387.183000
+   final elapsed time: 3415.860437
+   exit_status: 0
+   signal: 0
+66) -----------
+   name: wu_sf6_DS-13x12-6_Grp207863of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp207863of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 21:48:24 2026
+   report deadline: Fri Nov 20 21:48:24 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 1794.392000
+   final elapsed time: 1807.049883
+   exit_status: 0
+   signal: 0
+67) -----------
+   name: wu_sf6_DS-13x12-6_Grp32813of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp32813of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 21:48:24 2026
+   report deadline: Fri Nov 20 21:48:24 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 1824.490000
+   final elapsed time: 1838.088531
+   exit_status: 0
+   signal: 0
+68) -----------
+   name: wu_sf6_DS-13x12-6_Grp86911of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp86911of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 21:48:24 2026
+   report deadline: Fri Nov 20 21:48:24 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 3175.022000
+   final elapsed time: 3206.564381
+   exit_status: 0
+   signal: 0
+69) -----------
+   name: wu_sf6_DS-13x12-6_Grp123281of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp123281of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 21:48:24 2026
+   report deadline: Fri Nov 20 21:48:24 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2292.578000
+   final elapsed time: 2317.597003
+   exit_status: 0
+   signal: 0
+70) -----------
+   name: wu_sf6_DS-13x12-6_Grp212505of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp212505of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 22:59:41 2026
+   report deadline: Fri Nov 20 22:59:40 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2274.973000
+   final elapsed time: 2300.575835
+   exit_status: 0
+   signal: 0
+71) -----------
+   name: wu_sf6_DS-13x12-6_Grp209190of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp209190of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 22:59:41 2026
+   report deadline: Fri Nov 20 22:59:40 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2483.393000
+   final elapsed time: 2506.821938
+   exit_status: 0
+   signal: 0
+72) -----------
+   name: wu_sf6_DS-13x12-6_Grp167252of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp167252of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 22:59:41 2026
+   report deadline: Fri Nov 20 22:59:40 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2506.836000
+   final elapsed time: 2540.844858
+   exit_status: 0
+   signal: 0
+73) -----------
+   name: wu_sf6_DS-13x12-6_Grp74865of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp74865of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 22:59:41 2026
+   report deadline: Fri Nov 20 22:59:40 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2800.976000
+   final elapsed time: 2843.172888
+   exit_status: 0
+   signal: 0
+74) -----------
+   name: wu_sf6_DS-13x12-6_Grp207786of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp207786of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 22:59:41 2026
+   report deadline: Fri Nov 20 22:59:40 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2948.465000
+   final elapsed time: 2993.341645
+   exit_status: 0
+   signal: 0
+75) -----------
+   name: wu_sf6_DS-13x12-6_Grp229664of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp229664of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 22:59:41 2026
+   report deadline: Fri Nov 20 22:59:40 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2931.109000
+   final elapsed time: 2975.341805
+   exit_status: 0
+   signal: 0
+76) -----------
+   name: wu_sf6_DS-13x12-6_Grp156850of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp156850of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 22:59:41 2026
+   report deadline: Fri Nov 20 22:59:40 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2299.868000
+   final elapsed time: 2327.638673
+   exit_status: 0
+   signal: 0
+77) -----------
+   name: wu_sf6_DS-13x12-6_Grp192152of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp192152of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sat Nov 14 22:59:41 2026
+   report deadline: Fri Nov 20 22:59:40 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2376.487000
+   final elapsed time: 2386.720287
+   exit_status: 0
+   signal: 0
+78) -----------
+   name: wu_sf6_DS-13x12-6_Grp122227of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp122227of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sun Nov 15 00:14:38 2026
+   report deadline: Sat Nov 21 00:14:37 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2508.418000
+   final elapsed time: 2515.857224
+   exit_status: 0
+   signal: 0
+79) -----------
+   name: wu_sf6_DS-13x12-6_Grp113100of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp113100of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sun Nov 15 00:14:38 2026
+   report deadline: Sat Nov 21 00:14:37 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2140.576000
+   final elapsed time: 2146.508383
+   exit_status: 0
+   signal: 0
+80) -----------
+   name: wu_sf6_DS-13x12-6_Grp197502of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp197502of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sun Nov 15 00:14:38 2026
+   report deadline: Sat Nov 21 00:14:37 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2229.122000
+   final elapsed time: 2235.610348
+   exit_status: 0
+   signal: 0
+81) -----------
+   name: wu_sf6_DS-13x12-6_Grp13434of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp13434of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sun Nov 15 00:14:38 2026
+   report deadline: Sat Nov 21 00:14:37 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2459.795000
+   final elapsed time: 2471.854962
+   exit_status: 0
+   signal: 0
+82) -----------
+   name: wu_sf6_DS-13x12-6_Grp201597of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp201597of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sun Nov 15 00:14:38 2026
+   report deadline: Sat Nov 21 00:14:37 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2961.561000
+   final elapsed time: 2974.421839
+   exit_status: 0
+   signal: 0
+83) -----------
+   name: wu_sf6_DS-13x12-6_Grp1090of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp1090of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sun Nov 15 00:14:38 2026
+   report deadline: Sat Nov 21 00:14:37 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 1726.654000
+   final elapsed time: 1737.964521
+   exit_status: 0
+   signal: 0
+84) -----------
+   name: wu_sf6_DS-13x12-6_Grp103880of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp103880of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sun Nov 15 00:14:38 2026
+   report deadline: Sat Nov 21 00:14:37 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2658.662000
+   final elapsed time: 2669.986275
+   exit_status: 0
+   signal: 0
+85) -----------
+   name: wu_sf6_DS-13x12-6_Grp240586of256000_0
+   WU name: wu_sf6_DS-13x12-6_Grp240586of256000
+   project URL: https://numberfields.asu.edu/NumberFields/
+   received: Sun Nov 15 00:14:38 2026
+   report deadline: Sat Nov 21 00:14:37 2026
+   ready to report: yes
+   state: uploaded
+   scheduler state: uninitialized
+   active_task_state: UNINITIALIZED
+   app version num: 62
+   resources: 1 CPU
+   final CPU time: 2252.574000
+   final elapsed time: 2256.522498
+   exit_status: 0
+   signal: 0

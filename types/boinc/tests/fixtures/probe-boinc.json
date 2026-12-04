@@ -1,0 +1,30 @@
+{
+  "_note": "captured-probe.json without metrics.probe_warning: nfleet type pack reads every probe-*.json and counts the reserved key as a metric the manifest does not declare",
+  "checks": {
+    "client_rpc": true,
+    "configuration": false,
+    "project_account": false,
+    "project_attached": false
+  },
+  "components": [
+    {
+      "label": "BOINC client",
+      "name": "boinc_client",
+      "version": "8.0.4"
+    }
+  ],
+  "events": [],
+  "metrics": {
+    "credit_average": 0,
+    "credit_total": 0,
+    "needs_attention": false,
+    "project": "",
+    "suspend_reason": "",
+    "tasks_completed_total": 0,
+    "tasks_failed_total": 0,
+    "tasks_queued": 0,
+    "tasks_running": 0
+  },
+  "ready": false,
+  "status": "degraded"
+}

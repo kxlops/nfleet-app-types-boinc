@@ -1,0 +1,15 @@
+  timezone: 0
+  domain name: boinc-capture
+  IP addr: 172.17.0.2
+  #CPUS: 1
+  CPU vendor: AuthenticAMD
+  CPU model: AMD Ryzen 7 5800X 8-Core Processor [Family 25 Model 33 Stepping 0]
+  CPU FP OPS: 1000000000.000000
+  CPU int OPS: 1000000000.000000
+  OS name: Linux Ubuntu
+  OS version: Ubuntu 24.04.2 LTS [6.8.0-100-generic|libc 2.39]
+  mem size: 67296800768.000000
+  cache size: 524288.000000
+  swap size: 4294963200.000000
+  disk size: 32212254720.000000
+  disk free: 32212242432.000000

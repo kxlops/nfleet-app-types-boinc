@@ -1,0 +1,36 @@
+======== Projects ========
+1) -----------
+   name: Example@Home
+   master URL: https://boinc.example.org/example/
+   user_name: nfleet operator
+   team_name: 
+   resource share: 100.000000
+   user_total_credit: 15234.500000
+   user_expavg_credit: 310.250000
+   host_total_credit: 1234.560000
+   host_expavg_credit: 78.900000
+   nrpc_failures: 0
+   master_fetch_failures: 0
+   master fetch pending: no
+   scheduler RPC pending: no
+   trickle upload pending: no
+   attached via Account Manager: no
+   ended: no
+   suspended via GUI: no
+   don't request more work: no
+   disk usage: 512.25MB
+   last RPC: Thu Nov 12 05:40:11 2026
+
+   project files downloaded: 1794460000.000000
+GUI URL:
+   name: Message boards
+   description: Correspond with other users on the Example@Home message boards
+   URL: https://boinc.example.org/example/forum_index.php
+GUI URL:
+   name: Your account
+   description: View your account information
+   URL: https://boinc.example.org/example/home.php
+   jobs succeeded: 42
+   jobs failed: 3
+   elapsed time: 123456.789000
+   cross-project ID: 0123456789abcdef0123456789abcdef
