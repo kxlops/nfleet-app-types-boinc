@@ -37,7 +37,8 @@ files with a capture then:
     docker exec <app id> boinccmd --get_project_status
     docker exec <app id> boinccmd --get_tasks
 
-`captured-probe.json` is the probe's own line from the capture client (captured, unchanged).
+`captured-probe.json` is the probe's own line from the capture client (captured, unchanged; taken
+before boinc 0.2.0, so it has no `metrics.client_record`).
 `probe-boinc.json` is that line without `metrics.probe_warning`: `nfleet type pack` reads every
 `probe-*.json` and counts the reserved key as a metric the manifest does not declare.
 `probe-boinc-attached.json` is what the probe makes of the unverified files (unverified).

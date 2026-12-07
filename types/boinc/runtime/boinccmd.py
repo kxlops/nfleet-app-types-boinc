@@ -203,7 +203,8 @@ def _number(fields, key, what, kind):
 
 def parse_projects(text):
     """`boinccmd --get_project_status` (PROJECTS::print, PROJECT::print). One dict per attached
-    project; an empty list when the client is attached to none."""
+    project; an empty list when the client is attached to none. "printed" holds every field of the
+    project as the client printed it."""
     projects = []
     for index, lines in enumerate(_blocks(text, PROJECTS_HEADER, "--get_project_status"), start=1):
         what = "--get_project_status: project %d" % index
@@ -222,6 +223,9 @@ def parse_projects(text):
             "host_expavg_credit": _number(fields, "host_expavg_credit", what, float),
             # Scheduler requests to the project that failed in a row (a reply resets it to 0).
             "rpc_failures": _number(fields, "nrpc_failures", what, int),
+            # Every field of the project as printed, text for text: the source's own record. The
+            # entries under "GUI URL:" (links to the project's site) are not part of it.
+            "printed": dict(fields),
         })
         if not projects[-1]["master_url"]:
             raise ShapeError("%s: the master URL is empty" % what)

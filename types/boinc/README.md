@@ -2,7 +2,8 @@
 
 Runs the [BOINC](https://boinc.berkeley.edu/) volunteer computing client on a computer's spare
 capacity: the computer works on tasks of a scientific project you choose. CPU only in this
-version. There is no wallet and nothing is earned; BOINC counts work in *credit*.
+version. There is no wallet and no money is earned; BOINC counts work in *credit*, and nfleet
+shows the credit the project grants as the app's income.
 
 - Image: the official `boinc/client` image (BOINC client 8.0.4 on Ubuntu 24.04, for x86-64
   computers), pinned by digest. The scripts in `runtime/` run in it with its Python 3.12 and the
@@ -120,6 +121,21 @@ warning) from one set some other way (the app is `DEGRADED`).
 | Server message | What the project's server told the user in its latest reply (BOINC's "Message from server"), in the server's words. A message about the account key makes the app `DEGRADED`; any other is a warning. |
 | Project | The project the client is attached to. |
 | CPUs in use | The number of CPUs the client works with, one task per CPU. It follows the app's CPU limit, and halves while the computer is in use. |
+| Needs attention | Yes while someone has to act; the app's warning says what, and the app is `DEGRADED`. |
+| Computing suspended | Why the client is not computing, in BOINC's words; empty while it computes. |
+| As the client prints it | The client's own record, unchanged: every field of `boinccmd --get_project_status` and the status and modes of `--get_cc_status`. |
+
+In the Web UI the app and the type have an **Earnings** tab: "Credit granted" is the rise of
+Credit over the chosen period, per day, with the client's own total beside it. Credit is the
+project's measure of validated work, not money; a project grants it after it has checked a task,
+which can be days after the task finished.
+
+The probe sends every number as the client prints it and converts none. What no page shows
+today is still stored: the client's own record goes with every sample, so a later version of
+the type can show more of it. That record holds your user name and cross-project ID at the
+project, as the client prints them, and never the account key. Not in it: the project's GUI
+links, the list of tasks (the probe sends its counts) and the client's description of the
+computer.
 
 ## Backup, restore and moves
 

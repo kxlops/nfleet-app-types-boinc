@@ -140,8 +140,12 @@ class CapturedOutput(unittest.TestCase):
             captured = json.load(handle)
         captured.pop("_note")
         # The capture was taken before the probe asked for --get_host_info and the messages,
-        # and before boinc 0.1.6 added the four metrics below (all zero or empty without a project).
+        # before boinc 0.1.6 added the four metrics below (all zero or empty without a project),
+        # and before boinc 0.2.0 added the client's own record.
         out = evaluate(config=UNCONFIGURED, projects="captured-project_status-none.txt", tasks="captured-tasks-none.txt", host_info=None)
+        record = out["metrics"].pop("client_record")
+        self.assertEqual(record["project_status"], [])
+        self.assertEqual(record["cc_status"], boinccmd.parse_cc_status(fixture("captured-cc_status.txt")))
         added = {key: out["metrics"].pop(key) for key in ("tasks_to_report", "tasks_report_overdue", "scheduler_rpc_failures", "server_message")}
         self.assertEqual(added, {"tasks_to_report": 0, "tasks_report_overdue": 0, "scheduler_rpc_failures": 0, "server_message": ""})
         self.assertEqual(out, captured)
@@ -204,11 +208,20 @@ class UnverifiedOutput(unittest.TestCase):
 
     def test_an_attached_project(self):
         projects = boinccmd.parse_projects(fixture("unverified-project_status-attached.txt"))
+        printed = projects[0].pop("printed")
         self.assertEqual(projects, [{
             "name": "Example@Home", "master_url": "https://boinc.example.org/example/", "user_name": "nfleet operator",
             "cross_project_id": "0123456789abcdef0123456789abcdef", "suspended": False, "no_new_work": False, "ended": False,
             "jobs_succeeded": 42, "jobs_failed": 3, "host_total_credit": 1234.56, "host_expavg_credit": 78.9, "rpc_failures": 0,
         }])
+        # The record beside them: every field as printed, text for text, without the GUI URLs.
+        self.assertEqual(printed["host_total_credit"], "1234.560000")
+        self.assertEqual(printed["last RPC"], "Thu Nov 12 05:40:11 2026")
+        self.assertEqual(printed["disk usage"], "512.25MB")
+        self.assertEqual(printed["elapsed time"], "123456.789000")
+        self.assertEqual(len(printed), 25)
+        self.assertNotIn("URL", printed)
+        self.assertNotIn("description", printed)
 
     def test_a_project_that_has_not_answered_yet(self):
         project = boinccmd.parse_projects(fixture("unverified-project_status-not_accepted.txt"))[0]
@@ -1052,13 +1065,86 @@ class Package(unittest.TestCase):
 
     def test_slots(self):
         slots = {metric["standard"]: metric for metric in manifest()["telemetry"]["metrics"] if "standard" in metric}
-        self.assertEqual(sorted(slots), ["value.earned_total", "work.active", "work.completed_total", "work.failed_total"])
+        self.assertEqual(sorted(slots), ["work.active", "work.completed_total", "work.failed_total"])
         self.assertEqual(slots["work.active"]["name"], "tasks_running")
-        self.assertEqual(slots["value.earned_total"]["name"], "credit_total")
-        for slot in ("value.earned_total", "work.completed_total", "work.failed_total"):
-            self.assertIs(slots[slot]["snapshot"], False)
-        self.assertNotIn("value", manifest()["telemetry"]["view"])
+        self.assertEqual(slots["work.active"]["nature"], "reading")
+        for slot in ("work.completed_total", "work.failed_total"):
+            self.assertEqual(slots[slot]["nature"], "total")
         self.assertNotIn("identity_key", manifest())
+
+    def test_the_manifest_is_written_for_standard_v2(self):
+        m = manifest()
+        self.assertEqual(m["schema_version"], 2)
+        telemetry = m["telemetry"]
+        self.assertEqual(sorted(telemetry), ["income", "metrics", "probe_cmd", "readiness", "view"])
+        self.assertEqual(sorted(telemetry["view"]), ["columns", "headline", "icon"])
+        metrics = {metric["name"]: metric for metric in telemetry["metrics"]}
+        v1_keys = {"kind", "format", "group", "aggregate", "snapshot", "default_visible", "unit"}
+        for name, metric in metrics.items():
+            self.assertEqual(set(metric) & v1_keys, set(), name)
+            # BOINC has no smallest unit: the probe sends every number as the client prints it.
+            self.assertNotIn("scale", metric, name)
+            if metric.get("form") == "payload":
+                self.assertEqual(sorted(metric), ["description", "form", "label", "name"], name)
+            else:
+                self.assertIn(metric["nature"], ("reading", "total", "state", "fact"), name)
+        # Each value in the form its declaration says: a number, a text, yes or no, a payload.
+        sent = evaluate()["metrics"]
+        for name, metric in metrics.items():
+            form = metric.get("form") or {"reading": "number", "total": "number", "state": "yes_no", "fact": "text"}[metric["nature"]]
+            want = {"number": (int, float), "text": str, "yes_no": bool, "payload": (dict, list)}[form]
+            self.assertIsInstance(sent[name], want, name)
+            if form == "number":
+                self.assertNotIsInstance(sent[name], bool, name)
+        # A reading in text is rolled up by no rule.
+        for name in ("suspend_reason", "server_message"):
+            self.assertNotIn("across", metrics[name])
+        for name in telemetry["view"]["headline"] + telemetry["view"]["columns"]:
+            self.assertIn(name, metrics)
+            self.assertNotEqual(metrics[name].get("form"), "payload")
+        self.assertLessEqual(len(telemetry["view"]["headline"]), 6)
+        self.assertLessEqual(len(telemetry["view"]["columns"]), 8)
+
+    def test_credit_is_the_one_income(self):
+        telemetry = manifest()["telemetry"]
+        self.assertEqual([(income["id"], income["total"]) for income in telemetry["income"]], [("credit", "credit_total")])
+        self.assertEqual(sorted(telemetry["income"][0]), ["id", "label", "note", "total"])
+        credit = next(metric for metric in telemetry["metrics"] if metric["name"] == "credit_total")
+        self.assertEqual((credit["nature"], credit["word"], credit["decimals"]), ("total", "credits", 2))
+
+    def test_numbers_are_sent_as_the_client_prints_them(self):
+        # The captured project: 25480.000000 credit, 2176.419074 a day. Nothing is rounded,
+        # scaled or converted on the way, and the printed texts are in the record beside them.
+        out = evaluate(**REFUSED)
+        metrics = out["metrics"]
+        printed = metrics["client_record"]["project_status"][0]
+        self.assertEqual(metrics["credit_total"], float(printed["host_total_credit"]))
+        self.assertEqual(metrics["credit_average"], float(printed["host_expavg_credit"]))
+        self.assertEqual(printed["host_expavg_credit"], "2176.419074")
+        self.assertEqual(metrics["tasks_completed_total"], int(printed["jobs succeeded"]))
+        self.assertEqual(metrics["tasks_failed_total"], int(printed["jobs failed"]))
+        self.assertEqual(metrics["scheduler_rpc_failures"], int(printed["nrpc_failures"]))
+        self.assertEqual(metrics["project"], printed["name"])
+
+    def test_the_clients_record_is_as_printed_and_holds_no_key(self):
+        text = fixture("captured-project_status-account_key_refused.txt")
+        out = evaluate(**REFUSED)
+        record = out["metrics"]["client_record"]
+        self.assertEqual(sorted(record), ["cc_status", "project_status"])
+        self.assertEqual(len(record["project_status"]), 1)
+        for name, value in record["project_status"][0].items():
+            self.assertIn("   %s: %s" % (name, value), text)
+        self.assertEqual(record["project_status"][0]["last RPC"], "Thu Dec  3 21:12:19 2026")
+        self.assertEqual(record["cc_status"]["cpu"]["mode"], "according to prefs")
+        # The client prints no account key. A field that held the app's key would be left out.
+        line = json.dumps(out)
+        self.assertNotIn(CONFIGURED["account_key"], line)
+        leaked = boinccmd.parse_projects(text.replace("team_name: ", "team_name: " + CONFIGURED["account_key"]))
+        kept = probe.client_record(record["cc_status"], leaked, CONFIGURED["account_key"])["project_status"][0]
+        self.assertNotIn("team_name", kept)
+        self.assertIn("user_name", kept)
+        # One sample stays far below nfleet's limit of 64 KiB for a sample.
+        self.assertLess(len(json.dumps(out["metrics"])), 4096)
 
     def test_the_image_is_the_pinned_official_client_and_no_host_request_is_made(self):
         m = manifest()

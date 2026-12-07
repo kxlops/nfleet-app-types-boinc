@@ -13,6 +13,12 @@ no value that would do: the cross-project ID belongs to the account (every app o
 the same) and is empty until a project answers, and the host's CPID is not among what boinccmd
 prints.
 
+Every number is sent as the client prints it: the probe converts none (BOINC has no smallest
+unit; credit and seconds are decimal numbers). What the manifest declares says how each is shown.
+The counts of tasks are the probe's own, from the client's task list. The client's own record
+goes along unchanged in metrics.client_record (see client_record below), so that a value no page
+shows today is stored from the first run.
+
 What each status means:
 
   starting    the client does not answer on its local RPC port, in the container's first two
@@ -158,6 +164,23 @@ def describe_overdue(tasks, url, now):
         len(overdue), "" if len(overdue) == 1 else "s", "its" if len(overdue) == 1 else "their", oldest)
 
 
+def client_record(cc_status, projects, account_key=""):
+    """The source's own record for metrics.client_record, a payload: every field of each attached
+    project as `boinccmd --get_project_status` printed it (text for text, under the client's own
+    field names), and the client's status and modes as `--get_cc_status` printed them. Not in it:
+    the project's GUI URLs, the task list (too large for a sample; the probe sends its counts)
+    and the computer's description of --get_host_info. The client prints no account key; a field
+    that held the app's key anyway would be left out."""
+    key = str(account_key or "").strip()
+    return {
+        "project_status": [
+            {name: value for name, value in project["printed"].items() if not (key and key in value)}
+            for project in projects
+        ],
+        "cc_status": cc_status,
+    }
+
+
 def envelope(status, checks, metrics, components=None):
     out = {"ready": status == "ok", "status": status, "checks": checks, "metrics": metrics, "events": []}
     if components:
@@ -266,6 +289,8 @@ def evaluate(config, attach_state, cc_status, projects, tasks, version, host_inf
         "tasks_queued": queued,
         "tasks_completed_total": sum(project["jobs_succeeded"] for project in projects),
         "tasks_failed_total": sum(project["jobs_failed"] for project in projects),
+        # The client prints credit with six decimals. One project (the type's case) is sent as
+        # printed; the sum of several is held to the same six decimals.
         "credit_total": round(sum(project["host_total_credit"] for project in projects), 6),
         "credit_average": round(sum(project["host_expavg_credit"] for project in projects), 6),
         "tasks_to_report": sum(1 for task in tasks if task["ready_to_report"]),
@@ -277,6 +302,8 @@ def evaluate(config, attach_state, cc_status, projects, tasks, version, host_inf
         # The server's notices in its latest reply, in its own words; empty when it said none.
         "server_message": "; ".join(server_said),
         "needs_attention": bool(attention),
+        # The client's own record, unchanged (a payload: stored and shown as reported).
+        "client_record": client_record(cc_status, projects, account_key),
     }
     if host_info is not None:
         # The CPUs the client works with: the limit nfleet-node told it last (limits.py), or the

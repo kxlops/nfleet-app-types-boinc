@@ -15,6 +15,55 @@
   ],
   "events": [],
   "metrics": {
+    "client_record": {
+      "cc_status": {
+        "cpu": {
+          "mode": "according to prefs",
+          "perm_mode": "according to prefs",
+          "suspend_reason": ""
+        },
+        "gpu": {
+          "mode": "according to prefs",
+          "perm_mode": "according to prefs",
+          "suspend_reason": ""
+        },
+        "network": {
+          "mode": "according to prefs",
+          "perm_mode": "according to prefs",
+          "suspend_reason": ""
+        },
+        "network_status": "don't need connection"
+      },
+      "project_status": [
+        {
+          "attached via Account Manager": "no",
+          "cross-project ID": "0123456789abcdef0123456789abcdef",
+          "disk usage": "512.25MB",
+          "don't request more work": "no",
+          "elapsed time": "123456.789000",
+          "ended": "no",
+          "host_expavg_credit": "78.900000",
+          "host_total_credit": "1234.560000",
+          "jobs failed": "3",
+          "jobs succeeded": "42",
+          "last RPC": "Thu Nov 12 05:40:11 2026",
+          "master URL": "https://boinc.example.org/example/",
+          "master fetch pending": "no",
+          "master_fetch_failures": "0",
+          "name": "Example@Home",
+          "nrpc_failures": "0",
+          "project files downloaded": "1794460000.000000",
+          "resource share": "100.000000",
+          "scheduler RPC pending": "no",
+          "suspended via GUI": "no",
+          "team_name": "",
+          "trickle upload pending": "no",
+          "user_expavg_credit": "310.250000",
+          "user_name": "nfleet operator",
+          "user_total_credit": "15234.500000"
+        }
+      ]
+    },
     "credit_average": 78.9,
     "credit_total": 1234.56,
     "needs_attention": false,

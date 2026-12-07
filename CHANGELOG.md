@@ -6,6 +6,24 @@ the archive with its SHA-256. nfleet installs the same archive from the catalog.
 
 This file is not part of any package, so editing it changes no type's version.
 
+## boinc 0.2.0
+
+Written for App Type Standard v2 (`schema_version: 2`). An nfleet that reads v2 does not load
+0.1.8, and an nfleet that reads v1 does not load this version.
+
+- The Web UI pages are the ones nfleet gives every type: work done (tasks completed, failed and
+  running) on Overview, with tasks waiting, tasks to report, recent average credit, CPUs in use and
+  the project's server message as the first figures.
+- New: an **Earnings** tab. The credit the project grants is the app's income: per day, from the
+  rise of the client's own total. Credit is not money.
+- New metric "As the client prints it": the client's own record of the project and of its
+  status, unchanged, stored with every sample. It holds your user name and cross-project ID at
+  the project, and never the account key.
+- "Needs attention" is marked on a page while it is yes. What makes an app `DEGRADED` is
+  unchanged.
+- Settings, operator commands, the compose file and the container's start are unchanged: an
+  update syncs the new probe to a running app and restarts nothing.
+
 ## boinc 0.1.8
 
 The first public version. Versions before it were not published.
