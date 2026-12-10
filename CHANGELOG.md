@@ -6,6 +6,11 @@ the archive with its SHA-256. nfleet installs the same archive from the catalog.
 
 This file is not part of any package, so editing it changes no type's version.
 
+## boinc 0.2.1
+
+- Removed the unused `backup.schema_version` manifest key for App Type Standard v2 strict decoding.
+  Nothing in the container, its probe or its settings changes.
+
 ## boinc 0.2.0
 
 Written for App Type Standard v2 (`schema_version: 2`). An nfleet that reads v2 does not load
