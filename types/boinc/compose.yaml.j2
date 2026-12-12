@@ -2,7 +2,7 @@ name: {{ settings.runtime.name | quoted }}
 services:
   boinc:
     image: {{ settings.runtime.image | quoted }}
-    pull_policy: missing
+    pull_policy: never
     container_name: {{ settings.runtime.name | quoted }}
     init: true
     command: [python3, /managed/start.py]

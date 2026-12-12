@@ -20,7 +20,7 @@ properties:
     additionalProperties: false
     required: [image, uid, gid, data_dir, pids]
     properties:
-      image: {type: string, pattern: '^[^\s$]+@sha256:[0-9a-f]{64}$'}
+      image: {type: string}
       uid: {type: integer, minimum: 1}
       gid: {type: integer, minimum: 1}
       data_dir: {type: [string, 'null']}

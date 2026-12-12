@@ -41,11 +41,15 @@ What each status means:
 
 `probe.py --health` is the Docker healthcheck: exit code 0 when the client answers.
 """
+import gzip
+import io
 import json
 import os
 import re
 import sys
 import time
+import urllib.error
+import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import boinccmd  # noqa: E402
@@ -75,6 +79,153 @@ ACCOUNT_KEY_REFUSED = ("Invalid or missing account key",)
 # The one reason for not computing (lib/str_util.cpp, suspend_reason_string) that is neither the
 # client's own doing nor passing: BOINC has filled the disk space it may use.
 SUSPEND_REASON_DISK = "need disk space - check preferences"
+
+# Official BOINC client releases on GitHub, checked at most once every 6 hours (with ETag so
+# unchanged responses cost no rate-limit quota) and cached in the container's /tmp tmpfs.
+RELEASES_URL = "https://api.github.com/repos/BOINC/boinc/releases?per_page=30"
+RELEASES_SOURCE = "github:BOINC/boinc"
+RELEASE_CACHE_PATH = "/tmp/nfleet-boinc-release.json"
+RELEASE_TTL_SECONDS = 6 * 3600
+RELEASE_RETRY_SECONDS = 1800
+RELEASE_TIMEOUT_SECONDS = 4.0
+RELEASE_MAX_BYTES = 2 * 1024 * 1024
+RELEASE_MAX_DECOMPRESSED_BYTES = 8 * 1024 * 1024
+RELEASE_USER_AGENT = "nfleet-boinc-probe/1.0"
+CLIENT_RELEASE_TAG_RE = re.compile(r"^client_release/[0-9]+(?:\.[0-9]+)*/([0-9]+(?:\.[0-9]+)+)$")
+VERSION_RE = re.compile(r"^[0-9]+(?:\.[0-9]+)+$")
+
+
+def utc_iso(ts):
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(int(ts)))
+
+
+def version_key(version):
+    if not isinstance(version, str):
+        return None
+    s = version.strip()
+    if not VERSION_RE.match(s):
+        return None
+    return tuple(int(part) for part in s.split("."))
+
+
+def parse_client_releases(payload):
+    """Returns the highest stable client_release version string from a GitHub releases list."""
+    if not isinstance(payload, list):
+        raise ValueError("GitHub releases response is not a list")
+    versions = []
+    for entry in payload:
+        if not isinstance(entry, dict) or entry.get("draft") or entry.get("prerelease"):
+            continue
+        tag = entry.get("tag_name")
+        if not isinstance(tag, str):
+            continue
+        match = CLIENT_RELEASE_TAG_RE.match(tag.strip())
+        if match:
+            versions.append(match.group(1))
+    if not versions:
+        raise ValueError("GitHub releases response lists no stable BOINC client_release tag")
+    return max(set(versions), key=version_key)
+
+
+def fetch_latest_release(url=RELEASES_URL, etag="", timeout=RELEASE_TIMEOUT_SECONDS, open_url=urllib.request.urlopen):
+    """Fetches the newest stable BOINC client release from GitHub Releases (gzip + ETag)."""
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "Accept-Encoding": "gzip",
+        "User-Agent": RELEASE_USER_AGENT,
+    }
+    if etag:
+        headers["If-None-Match"] = etag
+    req = urllib.request.Request(url, headers=headers)
+    try:
+        with open_url(req, timeout=timeout) as resp:
+            raw = resp.read(RELEASE_MAX_BYTES + 1)
+            if len(raw) > RELEASE_MAX_BYTES:
+                raise ValueError("GitHub releases response exceeds %d bytes" % RELEASE_MAX_BYTES)
+            encoding = (resp.headers.get("Content-Encoding") or "").lower()
+            new_etag = (resp.headers.get("ETag") or "").strip()
+    except urllib.error.HTTPError as err:
+        if err.code == 304:
+            resp_etag = (err.headers.get("ETag") or "").strip() if err.headers else ""
+            return {"not_modified": True, "etag": resp_etag or etag}
+        raise
+    if "gzip" in encoding:
+        with gzip.GzipFile(fileobj=io.BytesIO(raw)) as gz:
+            raw = gz.read(RELEASE_MAX_DECOMPRESSED_BYTES + 1)
+        if len(raw) > RELEASE_MAX_DECOMPRESSED_BYTES:
+            raise ValueError("decompressed GitHub releases response exceeds %d bytes" % RELEASE_MAX_DECOMPRESSED_BYTES)
+    payload = json.loads(raw.decode("utf-8"))
+    return {"latest": parse_client_releases(payload), "etag": new_etag}
+
+
+def latest_client_release(now_ts, cache_path=RELEASE_CACHE_PATH, fetch=fetch_latest_release):
+    """Newest stable BOINC client release, cached; a failed lookup keeps the last good result."""
+    cached = {}
+    try:
+        if os.path.isfile(cache_path) and os.path.getsize(cache_path) <= 65536:
+            with open(cache_path, encoding="utf-8") as handle:
+                loaded = json.load(handle)
+            if isinstance(loaded, dict):
+                cached = loaded
+    except (OSError, ValueError):
+        cached = {}
+    attempted = cached.get("attempted_ts")
+    ttl = RELEASE_RETRY_SECONDS if cached.get("error") else RELEASE_TTL_SECONDS
+    valid_attempt = isinstance(attempted, int) and not isinstance(attempted, bool) and 0 <= now_ts - attempted < ttl
+    if fetch is None or valid_attempt:
+        return cached
+    result = dict(cached)
+    result["attempted_ts"] = int(now_ts)
+    try:
+        res = fetch(etag=cached.get("etag") or "")
+        if res.get("not_modified") and cached.get("latest"):
+            result["etag"] = res.get("etag") or cached.get("etag", "")
+            result["checked_at"] = utc_iso(now_ts)
+            result["error"] = ""
+        elif isinstance(res.get("latest"), str) and version_key(res["latest"]) is not None:
+            result["latest"] = res["latest"].strip()
+            result["etag"] = res.get("etag") or ""
+            result["checked_at"] = utc_iso(now_ts)
+            result["error"] = ""
+        else:
+            raise ValueError("upstream release check returned no valid version")
+    except Exception as exc:  # lookup failure is reported in check_error, never fatal
+        result["error"] = (str(exc) or type(exc).__name__)[:200]
+    tmp = "%s.%d.tmp" % (cache_path, os.getpid())
+    try:
+        with open(tmp, "w", encoding="utf-8") as handle:
+            json.dump(result, handle, separators=(",", ":"), sort_keys=True)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(tmp, cache_path)
+    except OSError:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+    return result
+
+
+def client_component(version, release=None):
+    """Standard nfleet probe component entry for the BOINC client."""
+    comp = {
+        "name": "boinc_client",
+        "label": "BOINC client",
+        "version": version,
+        "source": RELEASES_SOURCE,
+    }
+    release = release if isinstance(release, dict) else {}
+    latest = release.get("latest") if isinstance(release.get("latest"), str) else ""
+    latest_key = version_key(latest)
+    if latest_key is not None:
+        comp["latest"] = latest
+        installed_key = version_key(version)
+        comp["update_available"] = installed_key is not None and latest_key > installed_key
+    if isinstance(release.get("checked_at"), str) and release["checked_at"]:
+        comp["checked_at"] = release["checked_at"]
+    if isinstance(release.get("error"), str) and release["error"]:
+        comp["check_error"] = release["error"][:200]
+    return comp
 
 
 def container_age_seconds(stat_path="/proc/1/stat", uptime_path="/proc/uptime"):
@@ -195,7 +346,7 @@ def probe_error(message, checks):
     return envelope("error", checks, {"error": message})
 
 
-def evaluate(config, attach_state, cc_status, projects, tasks, version, host_info=None, note=None, messages=(), now=None):
+def evaluate(config, attach_state, cc_status, projects, tasks, version, host_info=None, note=None, messages=(), now=None, release=None):
     """Turns what the client reported into the probe envelope. All inputs are already parsed;
     note is the note of the operator command no-new-tasks (None when there is none), messages the
     client's latest messages, now the time to hold report deadlines to (default: the clock)."""
@@ -323,7 +474,7 @@ def evaluate(config, attach_state, cc_status, projects, tasks, version, host_inf
         status = "degraded"
     else:
         status = "ok"
-    components = [{"name": "boinc_client", "label": "BOINC client", "version": version}]
+    components = [client_component(version, release)]
     return envelope(status, checks, metrics, components)
 
 
@@ -337,7 +488,7 @@ def client_down(err, age_seconds):
     return envelope("degraded", checks, {"probe_warning": "the BOINC client does not answer: %s" % err})
 
 
-def collect(run=None, age_seconds=container_age_seconds):
+def collect(run=None, age_seconds=container_age_seconds, release_fetch=fetch_latest_release, release_cache=RELEASE_CACHE_PATH, now_ts=None):
     run = run or boinccmd.run
     checks = {"client_rpc": False}
     try:
@@ -365,7 +516,9 @@ def collect(run=None, age_seconds=container_age_seconds):
         return probe_error("boinccmd printed a shape this probe does not know (%s)" % err, checks)
     except boinccmd.CommandError as err:
         return probe_error(str(err), checks)
-    return evaluate(config, read_attach_state(), cc_status, projects, tasks, version, host_info, read_no_new_tasks_note(), messages)
+    ts = int(time.time()) if now_ts is None else int(now_ts)
+    release = latest_client_release(ts, cache_path=release_cache, fetch=release_fetch)
+    return evaluate(config, read_attach_state(), cc_status, projects, tasks, version, host_info, read_no_new_tasks_note(), messages, release=release)
 
 
 def app_identity(data_dir=None):

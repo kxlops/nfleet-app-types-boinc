@@ -7,7 +7,7 @@ throttles the client while someone uses the computer and lets the person at the 
 
 | Type | What it runs | Needs |
 |---|---|---|
-| [`boinc`](types/boinc/README.md) | The official BOINC client (8.0.4, pinned image), CPU only, one project per app | nfleet 0.2.0+; an x86-64 computer; 1+ CPUs, 2 GiB RAM, disk you choose |
+| [`boinc`](types/boinc/README.md) | The official BOINC client (8.2.13, built from pinned Ubuntu 24.04 + verified `.deb`), CPU only, one project per app | nfleet 0.2.0+; an x86-64 computer; 1+ CPUs, 2 GiB RAM, disk you choose |
 
 There is no wallet and nothing is earned: BOINC counts work in *credit*.
 
@@ -21,7 +21,8 @@ schedules it, backs it up and watches it.
   Each version of the type states the oldest nfleet it works with (`requires_nfleet` in
   `manifest.yaml`). An older nfleet does not offer that version, and tells you why.
 - **On each computer that runs it:** Linux on x86-64 (`linux/amd64`), OpenSSH and Docker Engine. The
-  type pulls the official BOINC client image itself.
+  type builds the container image on the host from a digest-pinned Ubuntu base and the official
+  SHA-256-verified BOINC client `.deb` release.
 - **An account at a BOINC project** and its account key (see [Projects that fit](#projects-that-fit)).
 
 ## Install
@@ -97,7 +98,7 @@ Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). Security repo
 
 Copyright 2026 The nfleet Authors. Licensed under [Apache-2.0](LICENSE).
 
-The BOINC client itself is not part of this repository: the type pulls the official `boinc/client`
-image, under its own license. This project is not affiliated with or endorsed by the BOINC project
+The BOINC client itself is not part of this repository: the type builds its container from the
+official `BOINC/boinc` Linux `.deb` release package, under its own license. This project is not affiliated with or endorsed by the BOINC project
 or the University of California, Berkeley; BOINC and the names of the projects above belong to their
 owners.

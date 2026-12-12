@@ -10,6 +10,7 @@
     {
       "label": "BOINC client",
       "name": "boinc_client",
+      "source": "github:BOINC/boinc",
       "version": "8.0.4"
     }
   ],

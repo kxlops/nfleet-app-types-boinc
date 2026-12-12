@@ -6,6 +6,20 @@ the archive with its SHA-256. nfleet installs the same archive from the catalog.
 
 This file is not part of any package, so editing it changes no type's version.
 
+## boinc 0.3.0
+
+- Upgraded the BOINC client from `8.0.4` to official **`8.2.13`** (the official `boinc-client`
+  Ubuntu 24.04 `.deb` from `BOINC/boinc` GitHub Releases, verified by SHA-256 on top of a
+  digest-pinned `ubuntu:24.04` base image). The official Docker Hub `boinc/client:base-ubuntu`
+  image had not been rebuilt since May 2025.
+- Switched `deployment.image.mode` from `pull` to `build` (`Dockerfile`). Updating an existing
+  app from `0.2.x` builds the new image on the host and recreates the container; the data folder,
+  identity, UID/GID (`31416`), and settings are unchanged.
+- `probe.py` now checks `BOINC/boinc` GitHub Releases (cached every 6 hours in `/tmp` with `ETag`
+  conditional requests) and populates `latest`, `update_available`, `source`, and `checked_at` on the
+  `boinc_client` component so nfleet's **Updates** page shows whether the bundled BOINC client is
+  current or waiting on a new App Type release.
+
 ## boinc 0.2.1
 
 - Removed the unused `backup.schema_version` manifest key for App Type Standard v2 strict decoding.

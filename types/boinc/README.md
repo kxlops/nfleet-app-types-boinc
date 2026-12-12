@@ -5,9 +5,11 @@ capacity: the computer works on tasks of a scientific project you choose. CPU on
 version. There is no wallet and no money is earned; BOINC counts work in *credit*, and nfleet
 shows the credit the project grants as the app's income.
 
-- Image: the official `boinc/client` image (BOINC client 8.0.4 on Ubuntu 24.04, for x86-64
-  computers), pinned by digest. The scripts in `runtime/` run in it with its Python 3.12 and the
-  standard library only.
+- Image: built on each host from `Dockerfile` using a digest-pinned `ubuntu:24.04` base image and
+  the official `boinc-client` 8.2.13 Linux `.deb` from `BOINC/boinc` GitHub Releases (verified by
+  SHA-256, for x86-64 computers). The scripts in `runtime/` run in it with its Python 3.12 and the
+  standard library only. The probe also checks `BOINC/boinc` GitHub Releases every 6 hours so
+  nfleet's Updates page reports the latest official BOINC client version.
 - Host requests: none. The app gets its own container and data folder and reaches the internet
   outbound only. It runs as an unprivileged user (uid 31416) with a read-only root filesystem and
   no capabilities.

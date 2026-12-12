@@ -2,7 +2,7 @@
 # Written for App Type Standard v2 (schema_version: 2).
 schema_version: 2
 type_code: boinc
-version: "0.2.1"
+version: "0.3.0"
 # The oldest nfleet that loads this type; the catalog lists it as min_nfleet, and an older nfleet
 # skips this version.
 requires_nfleet: "0.2.0"
@@ -20,7 +20,9 @@ deployment:
   limits_cmd: [python3, /managed/limits.py]
   data_directories: []
   image:
-    mode: pull
+    mode: build
+    dockerfile: Dockerfile
+    files: [Dockerfile]
 # What an operator can run in a running app: nfleet app command <app-id> <name> --execute.
 # Each acts on the project the client is attached to (see commands.py).
 operator_commands:
@@ -53,9 +55,9 @@ defaults:
       devices: []
     ports: []
   runtime:
-    # The official client image, boinc/client:base-ubuntu as published 2025-05-04:
-    # BOINC client 8.0.4 on Ubuntu 24.04, with Python 3.12.
-    image: boinc/client@sha256:a9629c767fcaab695401a2a4a6a34befe087f6cc59a41c51539531eff645e6e2
+    # Built locally from Dockerfile: pinned Ubuntu 24.04 + official BOINC client 8.2.13 .deb
+    # from BOINC/boinc GitHub Releases (SHA-256 verified), with Python 3.12.
+    image: nfleet-build/boinc
     uid: 31416
     gid: 31416
     data_dir: null

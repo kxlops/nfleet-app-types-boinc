@@ -141,8 +141,10 @@ class CapturedOutput(unittest.TestCase):
         captured.pop("_note")
         # The capture was taken before the probe asked for --get_host_info and the messages,
         # before boinc 0.1.6 added the four metrics below (all zero or empty without a project),
-        # and before boinc 0.2.0 added the client's own record.
+        # before boinc 0.2.0 added the client's own record, and before boinc 0.3.0 added the
+        # component's upstream release source.
         out = evaluate(config=UNCONFIGURED, projects="captured-project_status-none.txt", tasks="captured-tasks-none.txt", host_info=None)
+        self.assertEqual(out["components"][0].pop("source"), probe.RELEASES_SOURCE)
         record = out["metrics"].pop("client_record")
         self.assertEqual(record["project_status"], [])
         self.assertEqual(record["cc_status"], boinccmd.parse_cc_status(fixture("captured-cc_status.txt")))
@@ -822,12 +824,12 @@ class Statuses(unittest.TestCase):
         }
         run = fake_run(answers)
         with config_file(CONFIGURED):
-            out = probe.collect(run=run, age_seconds=lambda: 5000)
+            out = probe.collect(run=run, age_seconds=lambda: 5000, release_fetch=None)
         # The project's last reply refused the key (the capture, set to this project's name).
         self.assertEqual(out["status"], "degraded")
         self.assertIs(out["checks"]["configuration"], False)
         self.assertEqual(out["metrics"]["server_message"], "Invalid or missing account key. To fix, remove and add this project.")
-        self.assertEqual(out["components"], [{"name": "boinc_client", "label": "BOINC client", "version": "8.0.4"}])
+        self.assertEqual(out["components"], [{"name": "boinc_client", "label": "BOINC client", "version": "8.0.4", "source": probe.RELEASES_SOURCE}])
         self.assertEqual([call[0] for call in run.calls], ["--get_cc_status", "--get_project_status", "--get_tasks", "--client_version", "--get_host_info",
                                                            "--get_message_count", "--get_messages"])
         # Only the last MESSAGE_WINDOW messages are asked for: 212 - 400 is below 0.
@@ -1148,8 +1150,17 @@ class Package(unittest.TestCase):
 
     def test_the_image_is_the_pinned_official_client_and_no_host_request_is_made(self):
         m = manifest()
-        self.assertRegex(m["defaults"]["runtime"]["image"], r"^boinc/client@sha256:[0-9a-f]{64}$")
-        self.assertEqual(m["deployment"]["image"], {"mode": "pull"})
+        self.assertEqual(m["defaults"]["runtime"]["image"], "nfleet-build/boinc")
+        self.assertEqual(m["deployment"]["image"], {"mode": "build", "dockerfile": "Dockerfile", "files": ["Dockerfile"]})
+        with open(os.path.join(PACKAGE, "Dockerfile"), encoding="utf-8") as handle:
+            dockerfile = handle.read()
+        self.assertRegex(dockerfile, r"(?m)^FROM ubuntu@sha256:[0-9a-f]{64}$")
+        self.assertRegex(dockerfile, r"(?m)^ARG BOINC_DEB_SHA256=[0-9a-f]{64}$")
+        self.assertIn("sha256sum -c -", dockerfile)
+        self.assertIn("https://github.com/BOINC/boinc/releases/download/", dockerfile)
+        with open(os.path.join(PACKAGE, "compose.yaml.j2"), encoding="utf-8") as handle:
+            compose = handle.read()
+        self.assertIn("pull_policy: never", compose)
         self.assertNotIn("host_requests", m)
         self.assertIs(m["defaults"]["resources"]["gpu"]["enabled"], False)
         self.assertEqual(m["defaults"]["resources"]["ports"], [])
@@ -1216,6 +1227,152 @@ class Package(unittest.TestCase):
             self.assertRegex(good, account)
         for bad in ("abc def", "abc;id", "$(id)", "a-b"):
             self.assertNotRegex(bad, account)
+
+
+class ReleaseCheck(unittest.TestCase):
+    """Upstream BOINC client release checks: parsed from GitHub Releases, cached with ETag, and
+    never fatal to the probe."""
+
+    def test_parse_client_releases_filters_and_orders_numerically(self):
+        payload = [
+            {"tag_name": "dockerwrapper/25", "draft": False, "prerelease": False},
+            {"tag_name": "server_release/1.6/1.6.3", "draft": False, "prerelease": False},
+            {"tag_name": "client_release/8.2/8.2.15", "draft": False, "prerelease": True},
+            {"tag_name": "client_release/8.2/8.2.14", "draft": True, "prerelease": False},
+            {"tag_name": "client_release/8.2/8.2.9", "draft": False, "prerelease": False},
+            {"tag_name": "client_release/8.2/8.2.13", "draft": False, "prerelease": False},
+        ]
+        self.assertEqual(probe.parse_client_releases(payload), "8.2.13")
+        with self.assertRaises(ValueError):
+            probe.parse_client_releases({"not": "a list"})
+        with self.assertRaises(ValueError):
+            probe.parse_client_releases([{"tag_name": "client_release/8.2/8.2.15", "prerelease": True}])
+
+    def test_fetch_latest_release_handles_gzip_and_304(self):
+        import gzip as gzip_mod
+        import io as io_mod
+        import urllib.error as urlerr
+
+        body = gzip_mod.compress(json.dumps([
+            {"tag_name": "client_release/8.2/8.2.13", "draft": False, "prerelease": False},
+        ]).encode("utf-8"))
+        seen_headers = []
+
+        class FakeResp:
+            def __init__(self, data, headers):
+                self._buf = io_mod.BytesIO(data)
+                self.headers = headers
+
+            def read(self, n=-1):
+                return self._buf.read(n)
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+        def open_gzip(req, timeout=None):
+            seen_headers.append(dict(req.header_items()))
+            return FakeResp(body, {"Content-Encoding": "gzip", "ETag": 'W/"abc"'})
+
+        res = probe.fetch_latest_release(open_url=open_gzip)
+        self.assertEqual(res, {"latest": "8.2.13", "etag": 'W/"abc"'})
+        self.assertEqual(seen_headers[0].get("Accept-encoding"), "gzip")
+
+        def open_304(req, timeout=None):
+            seen_headers.append(dict(req.header_items()))
+            raise urlerr.HTTPError(req.full_url, 304, "Not Modified", {"ETag": 'W/"abc"'}, None)
+
+        res304 = probe.fetch_latest_release(etag='W/"abc"', open_url=open_304)
+        self.assertEqual(res304, {"not_modified": True, "etag": 'W/"abc"'})
+        self.assertEqual(seen_headers[1].get("If-none-match"), 'W/"abc"')
+
+    def test_latest_client_release_caches_refreshes_and_survives_errors(self):
+        calls = []
+
+        def fake_fetch(etag=""):
+            calls.append(etag)
+            if len(calls) == 1:
+                return {"latest": "8.2.13", "etag": 'W/"v1"'}
+            if len(calls) == 2:
+                return {"not_modified": True, "etag": 'W/"v1"'}
+            raise OSError("network unreachable")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            cache = os.path.join(tmp, "release.json")
+            t0 = 1_797_000_000
+            r1 = probe.latest_client_release(t0, cache_path=cache, fetch=fake_fetch)
+            self.assertEqual(r1["latest"], "8.2.13")
+            self.assertEqual(r1["error"], "")
+            self.assertEqual(calls, [""])
+
+            # Within TTL: served from cache without calling fetch.
+            r2 = probe.latest_client_release(t0 + 60, cache_path=cache, fetch=fake_fetch)
+            self.assertEqual(r2["latest"], "8.2.13")
+            self.assertEqual(len(calls), 1)
+
+            # After TTL: sends cached ETag, handles 304 without dropping latest.
+            r3 = probe.latest_client_release(t0 + probe.RELEASE_TTL_SECONDS + 1, cache_path=cache, fetch=fake_fetch)
+            self.assertEqual(r3["latest"], "8.2.13")
+            self.assertEqual(r3["error"], "")
+            self.assertEqual(calls, ["", 'W/"v1"'])
+
+            # Subsequent error keeps previous latest and records check_error.
+            r4 = probe.latest_client_release(t0 + 2 * probe.RELEASE_TTL_SECONDS + 2, cache_path=cache, fetch=fake_fetch)
+            self.assertEqual(r4["latest"], "8.2.13")
+            self.assertIn("network unreachable", r4["error"])
+            self.assertEqual(len(calls), 3)
+
+            # Retries are backed off for RELEASE_RETRY_SECONDS after an error.
+            r5 = probe.latest_client_release(t0 + 2 * probe.RELEASE_TTL_SECONDS + 60, cache_path=cache, fetch=fake_fetch)
+            self.assertEqual(r5["latest"], "8.2.13")
+            self.assertEqual(len(calls), 3)
+
+    def test_client_component_update_available_flags(self):
+        same = probe.client_component("8.2.13", {"latest": "8.2.13", "checked_at": "2026-12-12T06:00:00Z"})
+        self.assertEqual(same["latest"], "8.2.13")
+        self.assertIs(same["update_available"], False)
+        self.assertEqual(same["checked_at"], "2026-12-12T06:00:00Z")
+
+        newer = probe.client_component("8.2.13", {"latest": "8.2.14", "checked_at": "2026-12-12T06:00:00Z"})
+        self.assertEqual(newer["latest"], "8.2.14")
+        self.assertIs(newer["update_available"], True)
+
+        major = probe.client_component("8.2.13", {"latest": "8.10.0"})
+        self.assertIs(major["update_available"], True)
+
+        failed = probe.client_component("8.2.13", {"error": "timed out"})
+        self.assertNotIn("latest", failed)
+        self.assertNotIn("update_available", failed)
+        self.assertEqual(failed["check_error"], "timed out")
+
+    def test_collect_populates_latest_component_release(self):
+        answers = {
+            "--get_cc_status": fixture("captured-cc_status.txt"),
+            "--get_project_status": fixture("unverified-project_status-attached.txt"),
+            "--get_tasks": fixture("unverified-tasks.txt"),
+            "--client_version": "Client version: 8.2.13\n",
+            "--get_host_info": fixture("captured-host_info.txt"),
+            "--get_message_count": fixture("captured-message_count.txt"),
+            "--get_messages": fixture("captured-messages-account_key_refused.txt").replace("NumberFields@home", "Example@Home"),
+        }
+        with tempfile.TemporaryDirectory() as tmp, config_file(CONFIGURED):
+            cache = os.path.join(tmp, "release.json")
+            out = probe.collect(
+                run=fake_run(answers),
+                age_seconds=lambda: 5000,
+                release_fetch=lambda etag="": {"latest": "8.2.13", "etag": 'W/"1"'},
+                release_cache=cache,
+                now_ts=1_797_000_000,
+            )
+        self.assertEqual(len(out["components"]), 1)
+        comp = out["components"][0]
+        self.assertEqual(comp["version"], "8.2.13")
+        self.assertEqual(comp["latest"], "8.2.13")
+        self.assertIs(comp["update_available"], False)
+        self.assertEqual(comp["source"], probe.RELEASES_SOURCE)
+        self.assertIn("checked_at", comp)
 
 
 if __name__ == "__main__":
