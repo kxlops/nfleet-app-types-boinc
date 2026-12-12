@@ -4,6 +4,10 @@ types:
     boinc:
         description: 'BOINC volunteer scientific computing, CPU only: one project per app, with tasks running, completed and failed.'
         versions:
+            - version: 0.2.1
+              url: https://kxlops.github.io/nfleet-app-types-boinc/boinc-0.2.1.tar.gz
+              sha256: 3a20cd7a999f79adde3f39ba0adbd49648bf48dcc632c6db50b46ea66c5cdb4b
+              min_nfleet: 0.2.0
             - version: 0.2.0
               url: https://kxlops.github.io/nfleet-app-types-boinc/boinc-0.2.0.tar.gz
               sha256: cc65338c89050bf581e57a19876353d37e912caaeaa110775063950bca4e0e08
