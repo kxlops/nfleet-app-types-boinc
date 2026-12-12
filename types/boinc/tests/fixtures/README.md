@@ -39,6 +39,7 @@ files with a capture then:
 
 `captured-probe.json` is the probe's own line from the capture client (captured, unchanged; taken
 before boinc 0.2.0, so it has no `metrics.client_record`).
-`probe-boinc.json` is that line without `metrics.probe_warning`: `nfleet type pack` reads every
-`probe-*.json` and counts the reserved key as a metric the manifest does not declare.
+`probe-boinc.json` is that line without `metrics.probe_warning` (kept clean of warning fields for
+minimal probe-envelope fixture checks; `nfleet type pack` skips reserved metric names such as
+`probe_warning`).
 `probe-boinc-attached.json` is what the probe makes of the unverified files (unverified).

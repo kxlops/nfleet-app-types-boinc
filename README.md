@@ -1,6 +1,7 @@
 # nfleet App Types: BOINC
 
-[BOINC](https://boinc.berkeley.edu/) volunteer computing for [nfleet](https://github.com/kxlops/nfleet-releases):
+[BOINC](https://boinc.berkeley.edu/) volunteer computing for [nfleet](https://kxlops.github.io/nfleet-docs/)
+([releases](https://github.com/kxlops/nfleet-releases)):
 your computers work on tasks of a scientific project you choose, using their spare capacity. nfleet
 throttles the client while someone uses the computer and lets the person at the computer pause it.
 
