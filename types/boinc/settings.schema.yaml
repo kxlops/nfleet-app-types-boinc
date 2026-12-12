@@ -46,7 +46,7 @@ properties:
           `nfleet app secret set <app-id> application.account_key`, which reads it from standard
           input or --from-file, never with --set. Use the project's weak account key where it
           offers one: it can attach computers and nothing else. nfleet keeps it in
-          apps/<app-id>/secrets.yaml, readable by you only and not encrypted (see README.md).
+          .secrets/<app-id>.yaml, readable by you only and not encrypted (see README.md).
         type: string
         maxLength: 128
         pattern: '^[0-9A-Za-z_]*$'

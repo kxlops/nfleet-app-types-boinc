@@ -28,7 +28,7 @@ schedules it, backs it up and watches it.
 ## Install
 
 The catalog is `https://kxlops.github.io/nfleet-app-types-boinc/index.yaml`. A workspace made by a
-current nfleet lists it already. Otherwise add it under `types.catalogs` in `.nfleet.yml`:
+current nfleet lists it already. Otherwise add it under `types.catalogs` in `nfleet.yaml`:
 
 ```yaml
 types:

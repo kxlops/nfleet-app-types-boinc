@@ -2,7 +2,7 @@
 # Written for App Type Standard v2 (schema_version: 2).
 schema_version: 2
 type_code: boinc
-version: "0.3.0"
+version: "0.3.1"
 # The oldest nfleet that loads this type; the catalog lists it as min_nfleet, and an older nfleet
 # skips this version.
 requires_nfleet: "0.2.0"

@@ -6,6 +6,13 @@ the archive with its SHA-256. nfleet installs the same archive from the catalog.
 
 This file is not part of any package, so editing it changes no type's version.
 
+## boinc 0.3.1
+
+- Updated secret-path documentation in `README.md` and `settings.schema.yaml` to match nfleet's
+  `.secrets/<app-id>.yaml` layout (gitignored `0700` directory, `0600` files).
+- Isolated `test_a_whole_run_through_collect` from any host `/tmp` release-cache file.
+- Runtime scripts, image, compose template, and settings schema rules are unchanged.
+
 ## boinc 0.3.0
 
 - Upgraded the BOINC client from `8.0.4` to official **`8.2.13`** (the official `boinc-client`

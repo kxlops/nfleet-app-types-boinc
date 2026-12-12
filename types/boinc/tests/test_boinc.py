@@ -823,8 +823,8 @@ class Statuses(unittest.TestCase):
             "--get_messages": fixture("captured-messages-account_key_refused.txt").replace("NumberFields@home", "Example@Home"),
         }
         run = fake_run(answers)
-        with config_file(CONFIGURED):
-            out = probe.collect(run=run, age_seconds=lambda: 5000, release_fetch=None)
+        with tempfile.TemporaryDirectory() as tmp, config_file(CONFIGURED):
+            out = probe.collect(run=run, age_seconds=lambda: 5000, release_fetch=None, release_cache=os.path.join(tmp, "release.json"))
         # The project's last reply refused the key (the capture, set to this project's name).
         self.assertEqual(out["status"], "degraded")
         self.assertIs(out["checks"]["configuration"], False)

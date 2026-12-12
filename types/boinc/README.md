@@ -160,7 +160,8 @@ anyway (a data folder copied by hand) raise the alert `identity_conflict`.
 ## Where the account key ends up
 
 `application.account_key` is a secret setting (the schema marks it `sensitive: true`). On the
-controller nfleet keeps it in `apps/<id>/secrets.yaml`, mode 0600, as plain text: it is not in
+controller nfleet keeps it in `.secrets/<id>.yaml`, mode 0600 (inside a mode 0700, gitignored
+`.secrets/` directory), as plain text: it is not in
 `app.yaml`, `state.db`, nfleet's command log, a plan, a backup manifest, the output of a command,
 the Web UI or the operations API (`nfleet app secret list` and the API say only whether it is set).
 `nfleet controller backup` carries the file, because it backs up the whole workspace, and says so.
