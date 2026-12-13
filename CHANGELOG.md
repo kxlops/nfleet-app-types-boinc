@@ -6,6 +6,12 @@ the archive with its SHA-256. nfleet installs the same archive from the catalog.
 
 This file is not part of any package, so editing it changes no type's version.
 
+## boinc 0.3.3
+
+- Added `always_written_settings: [application.disk_gib]` in `manifest.yaml` so existing and newly
+  created BOINC apps persist their disk limit in `app.yaml` across future App Type default changes.
+- Runtime scripts, image, compose template, and validation rules are unchanged.
+
 ## boinc 0.3.2
 
 - Expanded `application.disk_gib` title and description in `settings.schema.yaml` with verified

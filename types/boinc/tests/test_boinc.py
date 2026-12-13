@@ -1215,6 +1215,7 @@ class Package(unittest.TestCase):
         m = manifest()
         self.assertEqual(sorted(application["properties"]), sorted(m["defaults"]["application"]))
         self.assertEqual(sorted(m["supported_overrides"]), sorted("application." + name for name in application["properties"]))
+        self.assertEqual(m["always_written_settings"], ["application.disk_gib"])
         key = application["properties"]["account_key"]
         self.assertTrue(key["sensitive"] and key["writeOnly"] and key["format"] == "password")
         url = re.compile(application["properties"]["project_url"]["pattern"])
