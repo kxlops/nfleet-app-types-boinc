@@ -6,6 +6,13 @@ the archive with its SHA-256. nfleet installs the same archive from the catalog.
 
 This file is not part of any package, so editing it changes no type's version.
 
+## boinc 0.3.2
+
+- Expanded `application.disk_gib` title and description in `settings.schema.yaml` with verified
+  runtime mapping (`<disk_max_used_gb>` and `<disk_min_free_gb>1</disk_min_free_gb>` in
+  `global_prefs_override.xml`, alongside the 11 GiB `admission.minimum_free_bytes` check).
+- Runtime scripts, image, compose template, and validation rules are unchanged.
+
 ## boinc 0.3.1
 
 - Updated secret-path documentation in `README.md` and `settings.schema.yaml` to match nfleet's

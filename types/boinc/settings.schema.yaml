@@ -54,8 +54,12 @@ properties:
         writeOnly: true
         format: password
       disk_gib:
-        title: Disk space
-        description: How much disk space BOINC may use on the computer, in GiB.
+        title: Disk space (GiB)
+        description: >-
+          Maximum disk space BOINC may use on the computer, in GiB (written to
+          <disk_max_used_gb> in global_prefs_override.xml on start and limit updates,
+          alongside BOINC's <disk_min_free_gb>1</disk_min_free_gb> floor and the type's
+          11 GiB deploy-time admission.minimum_free_bytes check).
         type: integer
         minimum: 1
         maximum: 1024
